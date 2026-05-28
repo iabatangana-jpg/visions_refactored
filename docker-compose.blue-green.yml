@@ -1,0 +1,202 @@
+version: "3.9"
+
+# ══════════════════════════════════════════════════════════════════════
+# BLUE-GREEN DEPLOYMENT SETUP
+# ══════════════════════════════════════════════════════════════════════
+#
+# What "blue-green" means in plain English:
+#   - You always have TWO versions of the app containers ready
+#   - "Blue" is the currently live version
+#   - "Green" is the new version you are deploying
+#   - You start green, test it, then switch traffic to it
+#   - If green has a problem, you switch back to blue in 30 seconds
+#   - The database is SHARED between both — it is never duplicated
+#
+# ── HOW TO DEPLOY A NEW VERSION ──────────────────────────────────────
+#
+# STEP 1: Deploy new version as "green" (does not affect live traffic)
+#   docker compose -f docker-compose.blue-green.yml up -d --build \
+#     --scale api_green=1 api_green worker_green scheduler_green
+#
+# STEP 2: Check green is healthy
+#   curl http://localhost:8001/health    ← green runs on port 8001
+#   docker compose logs api_green --tail=20
+#
+# STEP 3: Switch traffic from blue to green (edit nginx, reload - 0 downtime)
+#   sed -i 's/api_blue:8000/api_green:8000/' nginx-live.conf
+#   docker compose exec nginx nginx -s reload
+#
+# STEP 4: Confirm everything works on live traffic for 5 minutes
+#   watch -n5 'curl -s https://payroll.visionstalents.com/health'
+#
+# STEP 5: Stop blue (now idle, saves memory)
+#   docker compose stop api_blue worker_blue scheduler_blue
+#
+# ── HOW TO ROLL BACK ──────────────────────────────────────────────────
+#
+# If green has a problem, roll back in 30 seconds:
+#   sed -i 's/api_green:8000/api_blue:8000/' nginx-live.conf
+#   docker compose exec nginx nginx -s reload
+#   docker compose stop api_green worker_green scheduler_green
+#
+# ══════════════════════════════════════════════════════════════════════
+
+services:
+
+  # ── SHARED INFRASTRUCTURE (never replaced during deployments) ──────
+
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_DB:       ${POSTGRES_DB}
+      POSTGRES_USER:     ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data    # NEVER DELETE THIS VOLUME
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - visions_net
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+    volumes:
+      - redisdata:/data
+    networks:
+      - visions_net
+
+  nginx:
+    image: nginx:alpine
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx-live.conf:/etc/nginx/conf.d/default.conf:ro
+      - /root/visions_refactored/frontend_serve:/usr/share/nginx/html:ro
+      - /root/visions_refactored/admin_dashboard:/usr/share/nginx/admin:ro
+      - certbot_www:/var/www/certbot:ro
+      - certbot_ssl:/etc/letsencrypt:ro
+    depends_on:
+      - api_blue
+    networks:
+      - visions_net
+
+  # ── BLUE (currently live version) ───────────────────────────────────
+
+  api_blue:
+    image: visions_api:blue        # built from current stable code
+    restart: always
+    env_file: .env
+    expose:
+      - "8000"
+    ports:
+      - "8000:8000"                # internal port for nginx
+    depends_on:
+      db:
+        condition: service_healthy
+    command: uvicorn app.api.main:app --host 0.0.0.0 --port 8000 --workers 2
+    volumes:
+      - app_logs:/app/logs
+      - receipts:/app/uploads/receipts
+    networks:
+      - visions_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  worker_blue:
+    image: visions_api:blue
+    restart: always
+    env_file: .env
+    depends_on:
+      - db
+      - redis
+    command: celery -A app.tasks.scheduled worker --loglevel=info --concurrency=2
+    volumes:
+      - app_logs:/app/logs
+    networks:
+      - visions_net
+
+  scheduler_blue:
+    image: visions_api:blue
+    restart: always
+    env_file: .env
+    depends_on:
+      - redis
+    command: celery -A app.tasks.scheduled beat --loglevel=info
+    volumes:
+      - app_logs:/app/logs
+    networks:
+      - visions_net
+
+  # ── GREEN (new version being deployed) ──────────────────────────────
+  # Green starts on port 8001 so you can test it without affecting live traffic
+
+  api_green:
+    image: visions_api:green       # built from new code
+    restart: "no"                  # don't auto-restart until confirmed
+    env_file: .env
+    expose:
+      - "8000"
+    ports:
+      - "8001:8000"                # test via port 8001 before switching
+    depends_on:
+      db:
+        condition: service_healthy
+    command: uvicorn app.api.main:app --host 0.0.0.0 --port 8000 --workers 2
+    volumes:
+      - app_logs:/app/logs
+    networks:
+      - visions_net
+    profiles:
+      - green                      # only starts when you explicitly activate it
+
+  worker_green:
+    image: visions_api:green
+    restart: "no"
+    env_file: .env
+    depends_on:
+      - db
+      - redis
+    command: celery -A app.tasks.scheduled worker --loglevel=info --concurrency=2
+    volumes:
+      - app_logs:/app/logs
+    networks:
+      - visions_net
+    profiles:
+      - green
+
+  scheduler_green:
+    image: visions_api:green
+    restart: "no"
+    env_file: .env
+    depends_on:
+      - redis
+    command: celery -A app.tasks.scheduled beat --loglevel=info
+    volumes:
+      - app_logs:/app/logs
+    networks:
+      - visions_net
+    profiles:
+      - green
+
+volumes:
+  pgdata:       # DATABASE — NEVER DELETE
+  redisdata:
+  certbot_www:
+  certbot_ssl:
+  app_logs:     # shared log volume — both blue and green write here
+  receipts:     # RRA acknowledgement receipts — NEVER DELETE
+
+networks:
+  visions_net:
+    driver: bridge

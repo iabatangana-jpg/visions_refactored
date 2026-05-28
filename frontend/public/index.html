@@ -1,0 +1,3759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visions Talents — Household Payroll Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════
+   DESIGN SYSTEM
+════════════════════════════════ */
+:root {
+  --forest:    #006020;
+  --forest-2:  #004D1A;
+  --forest-3:  #009933;
+  --gold:      #00A86B;
+  --gold-lt:   #D2FFE1;
+  --gold-pale: #EFFAF3;
+  --ivory:     #FAFBFE;
+  --ivory-2:   #F0FEF0;
+  --ivory-3:   #E1FEE1;
+  --slate:     #006020;
+  --slate-lt:  #00862D;
+  --white:     #ffffff;
+  --danger:    #c0392b;
+  --danger-lt: #fdf0ee;
+  --danger-md: #e74c3c;
+  --success:   #009933;
+  --success-lt:#D2FFE1;
+  --warn:      #00732A;
+  --warn-lt:   #A6FFC3;
+  --blue:      #00A86B;
+  --blue-lt:   #DADFF7;
+  --accent:    #83D89F;
+  --accent-lt: #89FB89;
+  --lavender:  #DADFF7;
+  --font: 'Sora', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --shadow: 0 4px 20px rgba(0,99,51,0.12);
+  --shadow-lg: 0 16px 48px rgba(0,99,51,0.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--ivory);color:var(--forest);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ── Screen management ── */
+.screen{display:none}
+.screen.active{display:block;animation:fadeUp .3s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── App shell ── */
+.app-shell{min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--white);border-bottom:1px solid var(--ivory-3);padding:0 36px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 1px 3px rgba(10,34,24,0.06)}
+.topbar-logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.wordmark{font-size:15px;font-weight:700;color:var(--forest)}
+.period-badge{font-size:11px;font-family:var(--font);font-weight:500;background:#e8f5ee;color:#166534;padding:3px 11px;border-radius:20px;letter-spacing:.01em;border:1px solid #bbf7d0}
+.topnav{display:flex;gap:2px}
+.topnav-item{padding:6px 14px;border-radius:6px;border:none;background:transparent;font-family:var(--font);font-size:13px;font-weight:500;color:var(--slate);cursor:pointer;transition:all .15s}
+.topnav-item:hover{background:#dcfce7;color:#166534}
+.topnav-item.active{background:#166534;color:#ffffff}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.notif-bell{width:34px;height:34px;border-radius:8px;border:1px solid var(--ivory-3);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;transition:all .15s}
+.notif-bell:hover{border-color:var(--forest-3)}
+.notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--danger);border-radius:50%;border:1.5px solid var(--white)}
+.avatar-btn{width:34px;height:34px;background:#166534;color:#ffffff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;cursor:pointer;border:2px solid #bbf7d0;font-family:var(--font);letter-spacing:.03em}
+.app-content{max-width:920px;margin:0 auto;width:100%;padding:36px 36px}
+
+/* ── Typography ── */
+h1{font-size:2rem;font-weight:700;line-height:1.2}
+h2{font-size:1.35rem;font-weight:600;line-height:1.3}
+h3{font-size:1rem;font-weight:600}
+p{color:var(--slate)}
+
+/* ── Form elements ── */
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:11px;font-weight:600;color:var(--slate);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.req{color:var(--gold);margin-left:2px}
+.form-input{width:100%;padding:11px 13px;border:1.5px solid var(--ivory-3);border-radius:var(--radius);font-family:var(--font);font-size:14px;color:var(--forest);background:var(--white);transition:all .2s;outline:none}
+.form-input:focus{border-color:var(--forest-3);box-shadow:0 0 0 3px rgba(26,92,66,.1)}
+.form-input.error{border-color:var(--danger)}
+.form-input[type=date]{font-family:var(--mono);font-size:13px}
+.form-hint{font-size:12px;color:var(--slate-lt);margin-top:4px}
+.form-error{font-size:12px;color:var(--danger);margin-top:4px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.input-group{display:flex}
+.input-prefix{background:var(--ivory-2);border:1.5px solid var(--ivory-3);border-right:none;border-radius:var(--radius) 0 0 var(--radius);padding:11px 12px;font-size:13px;color:var(--slate);display:flex;align-items:center;white-space:nowrap}
+.input-group .form-input{border-radius:0 var(--radius) var(--radius) 0}
+select.form-input{cursor:pointer}
+textarea.form-input{resize:vertical;min-height:80px}
+
+/* ── Choice items ── */
+.choice-group{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.choice-group.row{flex-direction:row}
+.choice-item{display:flex;align-items:center;gap:11px;padding:11px 14px;border:1.5px solid var(--ivory-3);border-radius:var(--radius);cursor:pointer;transition:all .2s;background:var(--white)}
+.choice-item:hover{border-color:var(--forest-3);background:var(--gold-pale)}
+.choice-item.selected{border-color:var(--forest-3);background:var(--gold-pale)}
+.choice-radio{width:17px;height:17px;flex-shrink:0;border:2px solid var(--ivory-3);border-radius:50%;background:var(--white);transition:all .2s;position:relative}
+.choice-item.selected .choice-radio{background:var(--forest-3);border-color:var(--forest-3)}
+.choice-item.selected .choice-radio::after{content:'';display:block;width:7px;height:7px;background:var(--white);border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.choice-label{font-size:14px;font-weight:500;color:var(--forest)}
+.choice-sub{font-size:12px;color:var(--slate-lt)}
+
+/* ── Checkbox toggle ── */
+.toggle-wrap{display:flex;align-items:center;gap:10px;cursor:pointer;padding:11px 0}
+.toggle{width:38px;height:22px;background:var(--ivory-3);border-radius:11px;position:relative;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--forest-3)}
+.toggle-knob{position:absolute;top:3px;left:3px;width:16px;height:16px;background:var(--white);border-radius:50%;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.toggle.on .toggle-knob{transform:translateX(16px)}
+.toggle-label{font-size:14px;font-weight:500;color:var(--forest)}
+
+/* ── Buttons ── */
+.btn{padding:11px 22px;border-radius:var(--radius);font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;border:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--forest);color:var(--white)}
+.btn-primary:hover{background:var(--forest-2);transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-danger{background:var(--danger);color:var(--white)}
+.btn-danger:hover{background:#a93226;transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--forest)}
+.btn-gold:hover{background:#d4a840;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--forest);border:1.5px solid var(--ivory-3)}
+.btn-outline:hover{border-color:var(--forest-3);background:var(--gold-pale)}
+.btn-ghost{background:transparent;color:var(--slate);padding:8px 14px;font-size:13px}
+.btn-ghost:hover{color:var(--forest)}
+.btn-danger-ghost{background:transparent;color:var(--danger);padding:8px 14px;font-size:13px;border:none;font-family:var(--font);font-weight:600;cursor:pointer}
+.btn-danger-ghost:hover{background:var(--danger-lt);border-radius:var(--radius)}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn-lg{padding:14px 28px;font-size:15px}
+.btn-full{width:100%;justify-content:center}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+/* ── Modal overlay ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,34,24,.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .25s;pointer-events:none}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--white);border-radius:var(--radius-xl);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);transform:translateY(20px) scale(.97);transition:transform .25s;position:relative}
+.modal-overlay.open .modal{transform:translateY(0) scale(1)}
+.modal-header{padding:24px 28px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.modal-close{width:32px;height:32px;border-radius:8px;border:1px solid var(--ivory-3);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;color:var(--slate);transition:all .15s}
+.modal-close:hover{background:var(--ivory-2);color:var(--forest)}
+.modal-body{padding:20px 28px 28px}
+.modal-footer{padding:0 28px 24px;display:flex;gap:10px;justify-content:flex-end}
+
+/* ── Confirm modal (danger) ── */
+.confirm-modal{max-width:440px}
+.confirm-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 16px}
+.confirm-icon.danger{background:var(--danger-lt);color:var(--danger)}
+.confirm-icon.warn{background:var(--warn-lt);color:var(--warn)}
+
+/* ── Section header ── */
+.section-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px}
+.section-header h2{margin-bottom:4px}
+.step-tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--forest-3);margin-bottom:6px}
+
+/* ── Employee cards ── */
+.employee-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.emp-card{background:var(--white);border:1.5px solid var(--ivory-3);border-radius:var(--radius-lg);padding:18px 20px;display:flex;align-items:flex-start;gap:14px;transition:border-color .2s}
+.emp-card:hover{border-color:var(--ivory-3)}
+.emp-card.terminated{opacity:.6;background:var(--ivory-2)}
+.emp-card.terminating{border-color:var(--danger);background:var(--danger-lt)}
+.emp-avatar{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0}
+.emp-avatar.active{background:#166534;color:#ffffff}
+.emp-avatar.terminated{background:var(--ivory-3);color:var(--slate-lt)}
+.emp-info{flex:1;min-width:0}
+.emp-name{font-size:14px;font-weight:600;color:var(--forest);margin-bottom:3px}
+.emp-name.terminated{text-decoration:line-through;color:var(--slate-lt)}
+.emp-meta{font-size:12px;color:var(--slate-lt);margin-bottom:6px}
+.emp-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500}
+.tag-rssb{background:var(--gold-lt);color:var(--warn)}
+.tag-norssb{background:var(--ivory-2);color:var(--slate-lt)}
+.tag-active{background:#dcfce7;color:#166534}
+.tag-terminated{background:#fee2e2;color:#991b1b}
+.tag-terminating{background:#fff7ed;color:#c2410c}
+.tag-paye{background:var(--blue-lt);color:var(--blue)}
+.emp-salary{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--forest)}
+.emp-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+
+/* ── Termination timeline ── */
+.term-timeline{margin-top:12px;padding:12px 14px;background:var(--danger-lt);border-radius:var(--radius);border:1px solid #f5c6c2}
+.term-timeline-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--danger);margin-bottom:6px}
+.term-timeline-row{display:flex;gap:8px;font-size:12px;margin-bottom:3px;align-items:flex-start}
+.term-date{font-family:var(--mono);font-weight:500;color:var(--danger);white-space:nowrap}
+.term-desc{color:var(--slate)}
+
+/* ── Profile view ── */
+.profile-card{background:var(--white);border:1.5px solid var(--ivory-3);border-radius:var(--radius-xl);overflow:hidden;margin-bottom:16px}
+.profile-card-header{background:var(--forest);padding:24px 28px;display:flex;align-items:center;gap:16px}
+.profile-avatar-lg{width:56px;height:56px;background:#166534;color:#ffffff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;border:2px solid rgba(255,255,255,0.3)}
+.profile-name{color:var(--white);font-size:18px;font-weight:700;margin-bottom:3px}
+.profile-email{color:rgba(255,255,255,.6);font-size:13px}
+.profile-edit-btn{margin-left:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--white);padding:7px 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all .2s}
+.profile-edit-btn:hover{background:rgba(255,255,255,.2)}
+.profile-section{padding:20px 28px;border-bottom:1px solid var(--ivory-2)}
+.profile-section:last-child{border-bottom:none}
+.profile-section-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-lt);margin-bottom:14px}
+.profile-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--ivory-2);font-size:13px}
+.profile-row:last-child{border-bottom:none}
+.profile-row-label{color:var(--slate)}
+.profile-row-val{font-weight:500;color:var(--forest);text-align:right}
+.profile-row-val.muted{color:var(--slate-lt);font-weight:400}
+.profile-row-val.success{color:var(--success)}
+.profile-row-val.danger{color:var(--danger)}
+
+/* ── Notification center ── */
+.notif-panel{position:fixed;top:62px;right:20px;width:380px;background:var(--white);border:1px solid var(--ivory-3);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);z-index:500;display:none;max-height:520px;overflow:hidden;flex-direction:column}
+.notif-panel.open{display:flex}
+.notif-panel-header{padding:16px 18px;border-bottom:1px solid var(--ivory-2);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.notif-panel-title{font-size:14px;font-weight:600;color:var(--forest)}
+.notif-panel-body{overflow-y:auto;flex:1}
+.notif-item{padding:14px 18px;border-bottom:1px solid var(--ivory-2);display:flex;gap:12px;cursor:pointer;transition:background .15s}
+.notif-item:hover{background:var(--ivory-2)}
+.notif-item:last-child{border-bottom:none}
+.notif-item.unread{background:var(--gold-pale)}
+.notif-dot-wrap{flex-shrink:0;padding-top:3px}
+.notif-dot-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.notif-dot-icon.monthly{background:var(--blue-lt)}
+.notif-dot-icon.deadline{background:var(--warn-lt)}
+.notif-dot-icon.success{background:var(--success-lt)}
+.notif-dot-icon.danger{background:var(--danger-lt)}
+.notif-content{flex:1;min-width:0}
+.notif-title{font-size:13px;font-weight:600;color:var(--forest);margin-bottom:2px}
+.notif-msg{font-size:12px;color:var(--slate);line-height:1.4}
+.notif-time{font-size:11px;color:var(--slate-lt);margin-top:4px}
+.notif-unread-dot{width:7px;height:7px;background:var(--forest-3);border-radius:50%;margin-top:5px;flex-shrink:0}
+
+/* ── Monthly notification banner ── */
+.monthly-banner{background:#14532d;border-radius:var(--radius-xl);padding:24px 28px;margin-bottom:24px;display:flex;gap:18px;align-items:flex-start}
+.monthly-banner-icon{font-size:26px;flex-shrink:0}
+.monthly-banner h3{color:var(--gold);margin-bottom:5px}
+.monthly-banner p{color:rgba(255,255,255,.65);font-size:13px;line-height:1.6}
+.monthly-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+/* ── Banners ── */
+.banner{border-radius:var(--radius-lg);padding:14px 18px;display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.banner.success{background:var(--success-lt);border:1px solid #a8d5bc}
+.banner.warn{background:var(--warn-lt);border:1px solid #e8c87a}
+.banner.danger{background:var(--danger-lt);border:1px solid #f5c6c2}
+.banner.info{background:var(--blue-lt);border:1px solid #c3d9f5}
+.banner-icon{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+.banner-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.banner.success .banner-title{color:var(--success)}
+.banner.warn .banner-title{color:var(--warn)}
+.banner.danger .banner-title{color:var(--danger)}
+.banner.info .banner-title{color:var(--blue)}
+.banner-body{font-size:13px;color:var(--slate)}
+
+/* ── Dashboard cards ── */
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.dash-card{background:var(--white);border:1px solid var(--ivory-3);border-radius:var(--radius-lg);padding:20px}
+.dash-card-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-lt);font-weight:600;margin-bottom:8px}
+.dash-card-value{font-size:26px;font-weight:300;color:var(--forest);font-variant-numeric:tabular-nums;line-height:1}
+.dash-card-sub{font-size:12px;color:var(--slate-lt);margin-top:6px}
+
+/* ── Period history ── */
+.period-item{background:var(--white);border:1px solid var(--ivory-3);border-radius:var(--radius);padding:13px 18px;display:flex;align-items:center;gap:14px;margin-bottom:8px;cursor:pointer;transition:all .2s}
+.period-item:hover{border-color:var(--forest-3);transform:translateX(2px)}
+.period-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.period-dot.declared{background:#166534}
+.period-dot.calculated{background:#c2410c}
+.period-dot.draft{background:var(--slate-lt)}
+.period-name{flex:1;font-weight:500;font-size:14px}
+.period-meta{font-size:12px;color:var(--slate-lt)}
+.period-total{font-family:var(--mono);font-size:13px;color:var(--forest)}
+
+/* ── Divider ── */
+.divider{border:none;border-top:1px solid var(--ivory-3);margin:20px 0}
+
+/* ── Spinner ── */
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:var(--white);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+.spinner.dark{border-color:rgba(10,34,24,.2);border-top-color:var(--forest)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Warning box (termination preview) ── */
+.term-warn-box{background:var(--danger-lt);border:1.5px solid #f5c6c2;border-radius:var(--radius-lg);padding:18px 20px;margin-top:16px}
+.term-warn-title{font-size:13px;font-weight:700;color:var(--danger);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.term-calc-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px dashed #f5c6c2}
+.term-calc-row:last-child{border-bottom:none;font-weight:600}
+.term-calc-label{color:var(--slate)}
+.term-calc-val{font-family:var(--mono);font-weight:500;color:var(--forest)}
+
+/* ── Utility ── */
+.flex{display:flex}
+.flex-between{display:flex;justify-content:space-between;align-items:center}
+.gap-8{gap:8px}
+.gap-10{gap:10px}
+.mt-8{margin-top:8px}
+.mt-16{margin-top:16px}
+.mt-24{margin-top:24px}
+.mb-16{margin-bottom:16px}
+.text-sm{font-size:13px}
+.text-mono{font-family:var(--mono)}
+.text-muted{color:var(--slate-lt)}
+.text-danger{color:var(--danger)}
+.text-success{color:var(--success)}
+.text-gold{color:var(--gold)}
+.hidden{display:none}
+
+/* ── Success animation on modal save ── */
+@keyframes modalSuccess{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+.modal.save-success{animation:modalSuccess .4s ease;border:2px solid #009933}
+
+/* ── Page transition ── */
+.page-enter{animation:fadeUp .25s ease both}
+
+/* ── Payroll history left border accent ── */
+.period-item.declared{border-left:3px solid #166534}
+.period-item.calculated{border-left:3px solid #c2410c}
+.period-item.draft{border-left:3px solid #9ca3af}
+
+/* ── Number badge on bell ── */
+.notif-count{position:absolute;top:-4px;right:-4px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 3px;border:1.5px solid #fff;font-family:var(--font)}
+
+/* ── Gross preview chip in salary field ── */
+.gross-preview{font-size:11px;color:var(--forest-3);background:var(--ivory-2);border-radius:20px;padding:2px 10px;font-family:var(--mono);margin-top:5px;display:inline-block;font-weight:500}
+
+/* ── Settings page ── */
+.settings-section{background:var(--white);border:1px solid var(--ivory-3);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:14px}
+.settings-section-header{padding:14px 20px;background:var(--ivory-2);border-bottom:1px solid var(--ivory-3);font-size:13px;font-weight:600;color:var(--forest);display:flex;align-items:center;gap:8px}
+.settings-row{display:flex;justify-content:space-between;align-items:center;padding:13px 20px;border-bottom:1px solid var(--ivory-2);font-size:13px}
+.settings-row:last-child{border-bottom:none}
+.settings-label{color:var(--forest);font-weight:500}
+.settings-sub{font-size:11px;color:var(--slate-lt);margin-top:2px}
+.day-pill{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ivory-3);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;color:var(--slate);background:var(--white);user-select:none}
+.day-pill:hover{border-color:var(--forest-3);color:var(--forest-3)}
+.day-pill.selected{background:var(--forest-3);border-color:var(--forest-3);color:#fff}
+.day-pills{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ── Coloured avatars ── */
+.emp-avatar.c0{background:#166534;color:#fff}
+.emp-avatar.c1{background:#0f6e56;color:#fff}
+.emp-avatar.c2{background:#185fa5;color:#fff}
+.emp-avatar.c3{background:#854f0b;color:#fff}
+.emp-avatar.c4{background:#7c3aed;color:#fff}
+.emp-avatar.c5{background:#9f1239;color:#fff}
+
+/* ── Operator settings button hidden by default ── */
+.operator-only-btn{display:none}
+
+/* ── User menu dropdown ── */
+.user-menu-wrap{position:relative}
+.user-menu{
+  position:fixed;top:58px;right:16px;
+  background:var(--white);border:1px solid var(--ivory-3);
+  border-radius:var(--radius-lg);box-shadow:0 8px 32px rgba(0,99,51,0.14);
+  width:240px;z-index:600;
+  opacity:0;transform:translateY(-8px) scale(.97);
+  pointer-events:none;transition:all .18s ease;
+  overflow:hidden;
+}
+.user-menu.open{opacity:1;transform:translateY(0) scale(1);pointer-events:all}
+.user-menu-header{
+  padding:16px 18px;
+  background:linear-gradient(135deg,#166534 0%,#009933 100%);
+  display:flex;align-items:center;gap:12px;
+}
+.user-menu-avatar{
+  width:40px;height:40px;background:rgba(255,255,255,.15);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;
+  border:2px solid rgba(255,255,255,.3);flex-shrink:0;
+}
+.user-menu-name{font-size:14px;font-weight:600;color:#fff;margin-bottom:1px}
+.user-menu-email{font-size:11px;color:rgba(255,255,255,.65)}
+.user-menu-divider{height:1px;background:var(--ivory-3);margin:4px 0}
+.user-menu-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 18px;font-size:13px;font-weight:500;
+  color:var(--forest);cursor:pointer;transition:background .15s;
+  border:none;background:none;width:100%;font-family:var(--font);
+  text-align:left;
+}
+.user-menu-item:hover{background:var(--ivory-2)}
+.user-menu-item svg{flex-shrink:0;opacity:.6}
+.user-menu-item.danger{color:var(--danger)}
+.user-menu-item.danger:hover{background:var(--danger-lt)}
+.user-menu-item.danger svg{opacity:.7}
+
+/* ── Analytics page ── */
+.analytics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat-card{background:var(--white);border:1px solid var(--ivory-3);border-radius:var(--radius-lg);padding:18px 20px}
+.stat-card.accent{background:var(--forest);border-color:var(--forest)}
+.stat-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-lt);font-weight:600;margin-bottom:6px}
+.stat-card.accent .stat-label{color:rgba(255,255,255,.55)}
+.stat-value{font-size:22px;font-weight:300;color:var(--forest);font-variant-numeric:tabular-nums;line-height:1.1}
+.stat-card.accent .stat-value{color:#89FB89}
+.stat-change{font-size:11px;margin-top:5px;font-weight:500}
+.stat-change.up{color:var(--danger)}
+.stat-change.down{color:var(--success)}
+.stat-change.neutral{color:var(--slate-lt)}
+.chart-card{background:var(--white);border:1px solid var(--ivory-3);border-radius:var(--radius-lg);padding:20px;margin-bottom:16px}
+.chart-title{font-size:13px;font-weight:600;color:var(--forest);margin-bottom:4px}
+.chart-sub{font-size:11px;color:var(--slate-lt);margin-bottom:16px}
+.chart-wrap{position:relative;width:100%}
+.chart-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.filter-pill{padding:4px 12px;border-radius:20px;border:1px solid var(--ivory-3);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;background:var(--white);color:var(--slate);font-family:var(--font)}
+.filter-pill:hover{border-color:var(--forest-3);color:var(--forest-3)}
+.filter-pill.active{background:var(--forest);color:var(--white);border-color:var(--forest)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--slate)}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.emp-breakdown{display:flex;flex-direction:column;gap:8px}
+.emp-row{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--ivory-2);border-radius:var(--radius);font-size:13px}
+.emp-row-name{width:140px;font-weight:500;color:var(--forest);flex-shrink:0}
+.emp-row-bar-wrap{flex:1;background:var(--ivory-3);border-radius:4px;height:8px;overflow:hidden}
+.emp-row-bar{height:100%;border-radius:4px;transition:width .6s ease}
+.emp-row-amount{width:110px;text-align:right;font-family:var(--mono);font-size:12px;color:var(--forest);flex-shrink:0}
+.analytics-two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.year-select{font-family:var(--font);font-size:12px;padding:4px 10px;border:1px solid var(--ivory-3);border-radius:var(--radius);background:var(--white);color:var(--forest);cursor:pointer}
+@media(max-width:720px){.analytics-grid{grid-template-columns:repeat(2,1fr)}.analytics-two-col{grid-template-columns:1fr}}
+
+/* ── Auth screens ── */
+.auth-shell{min-height:100vh;background:var(--ivory-2);display:flex;align-items:center;justify-content:center;padding:24px}
+.auth-card{background:var(--white);border:1px solid var(--ivory-3);border-radius:var(--radius-lg);width:100%;max-width:420px;overflow:hidden;box-shadow:0 4px 24px rgba(0,99,51,0.08)}
+.auth-header{background:var(--forest);padding:32px 32px 24px;text-align:center}
+.auth-logo{font-size:22px;font-weight:700;color:#fff;letter-spacing:-.02em;margin-bottom:4px}
+.auth-tagline{font-size:12px;color:rgba(255,255,255,.6)}
+.auth-tabs{display:flex;border-bottom:1px solid var(--ivory-3)}
+.auth-tab{flex:1;padding:14px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;font-family:var(--font);color:var(--slate-lt);transition:all .15s;border-bottom:2px solid transparent;margin-bottom:-1px}
+.auth-tab.active{color:var(--forest);border-bottom-color:var(--forest)}
+.auth-body{padding:28px 32px 32px}
+.auth-form-group{margin-bottom:16px}
+.auth-label{font-size:12px;font-weight:600;color:var(--forest);margin-bottom:6px;display:block}
+.auth-input{width:100%;padding:10px 14px;border:1px solid var(--ivory-3);border-radius:var(--radius);font-size:13px;font-family:var(--font);color:var(--forest);background:var(--white);transition:border .15s;outline:none}
+.auth-input:focus{border-color:var(--forest-3)}
+.auth-btn{width:100%;padding:12px;background:var(--forest);color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font);transition:background .15s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.auth-btn:hover{background:var(--forest-2)}
+.auth-btn:disabled{opacity:.6;cursor:not-allowed}
+.auth-error{background:var(--danger-lt);color:var(--danger);border-radius:var(--radius);padding:10px 14px;font-size:12px;margin-bottom:16px;display:none}
+.auth-success{background:var(--success-lt);color:#166534;border-radius:var(--radius);padding:10px 14px;font-size:12px;margin-bottom:16px;display:none}
+.auth-footer{font-size:11px;color:var(--slate-lt);text-align:center;margin-top:16px;line-height:1.6}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--slate-lt);font-size:11px}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--ivory-3)}
+.password-hint{font-size:11px;color:var(--slate-lt);margin-top:4px}
+
+/* ── Onboarding wizard ── */
+.onb-shell{min-height:100vh;background:var(--ivory-2);display:flex;align-items:flex-start;justify-content:center;padding:40px 24px}
+.onb-card{background:var(--white);border:1px solid var(--ivory-3);border-radius:var(--radius-xl);width:100%;max-width:580px;overflow:hidden}
+.onb-progress{height:4px;background:var(--ivory-3)}
+.onb-progress-bar{height:100%;background:var(--forest-3);transition:width .4s ease}
+.onb-head{padding:28px 32px 20px;border-bottom:1px solid var(--ivory-2)}
+.onb-step-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--forest-3);margin-bottom:6px}
+.onb-title{font-size:20px;font-weight:600;color:var(--forest-2);margin-bottom:4px}
+.onb-sub{font-size:13px;color:var(--slate-lt);line-height:1.5}
+.onb-body{padding:28px 32px}
+.onb-footer{padding:20px 32px;border-top:1px solid var(--ivory-2);display:flex;justify-content:space-between;align-items:center}
+.onb-group{margin-bottom:20px}
+.onb-label{font-size:12px;font-weight:600;color:var(--forest);margin-bottom:6px;display:block}
+.onb-input{width:100%;padding:10px 14px;border:1.5px solid var(--ivory-3);border-radius:var(--radius);font-size:13px;font-family:var(--font);color:var(--forest);outline:none;transition:border .15s}
+.onb-input:focus{border-color:var(--forest-3)}
+.onb-select{width:100%;padding:10px 14px;border:1.5px solid var(--ivory-3);border-radius:var(--radius);font-size:13px;font-family:var(--font);color:var(--forest);outline:none;background:var(--white);cursor:pointer}
+.onb-hint{font-size:11px;color:var(--slate-lt);margin-top:5px;line-height:1.5}
+.onb-choices{display:flex;flex-direction:column;gap:8px}
+.onb-choice{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border:1.5px solid var(--ivory-3);border-radius:var(--radius-lg);cursor:pointer;transition:all .15s}
+.onb-choice:hover{border-color:var(--forest-3);background:var(--ivory-2)}
+.onb-choice.selected{border-color:var(--forest);background:#EAF5EA}
+.onb-choice-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--ivory-3);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.onb-choice.selected .onb-choice-radio{border-color:var(--forest);background:var(--forest)}
+.onb-choice.selected .onb-choice-radio::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+.onb-choice-text{font-size:13px;font-weight:500;color:var(--forest)}
+.onb-choice-sub{font-size:11px;color:var(--slate-lt);margin-top:2px}
+.onb-error{background:var(--danger-lt);color:var(--danger);border-radius:var(--radius);padding:10px 14px;font-size:12px;margin-bottom:16px;display:none}
+.onb-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--ivory-2)}
+.onb-toggle-row:last-child{border-bottom:none}
+.onb-toggle-label{font-size:13px;color:var(--forest)}
+.onb-toggle-sub{font-size:11px;color:var(--slate-lt);margin-top:2px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════
+     NOTIFICATION PANEL (overlay)
+════════════════════════════ -->
+<!-- ═══════════════════════════
+     OPERATOR ISHEMA CONTROL PANEL
+     (only visible to Visions Talents staff)
+════════════════════════════ -->
+<div id="ishema-admin-panel" style="position:fixed;bottom:24px;right:24px;background:var(--forest);border-radius:var(--radius-lg);padding:18px 22px;box-shadow:var(--shadow-lg);z-index:900;min-width:280px;display:none">
+  <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600;margin-bottom:10px">⚙ Visions Talents — Admin Control</div>
+  <div style="font-size:13px;color:rgba(255,255,255,0.8);margin-bottom:14px">Ishema file generation for this client:</div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div id="op-btn-operator" class="op-perm-btn selected" onclick="setIshemaPerm('operator_only')"
+      style="padding:10px 14px;border-radius:8px;font-size:13px;cursor:pointer;border:1.5px solid rgba(255,255,255,0.3);color:white;background:rgba(0,153,51,0.4);display:flex;align-items:center;gap:8px">
+      <span style="font-size:16px">🔒</span>
+      <div><div style="font-weight:600">Operator only (default)</div><div style="font-size:11px;opacity:.7">Visions Talents generates Ishema files for client</div></div>
+    </div>
+    <div id="op-btn-client" class="op-perm-btn" onclick="setIshemaPerm('client_enabled')"
+      style="padding:10px 14px;border-radius:8px;font-size:13px;cursor:pointer;border:1.5px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);background:transparent;display:flex;align-items:center;gap:8px">
+      <span style="font-size:16px">✅</span>
+      <div><div style="font-weight:600">Client self-service</div><div style="font-size:11px;opacity:.7">Client can download Ishema file themselves</div></div>
+    </div>
+  </div>
+  <button onclick="document.getElementById('ishema-admin-panel').style.display='none'" style="margin-top:12px;width:100%;background:rgba(255,255,255,0.1);border:none;color:rgba(255,255,255,0.6);padding:7px;border-radius:6px;cursor:pointer;font-family:var(--font);font-size:12px">Close</button>
+</div>
+
+<div class="notif-panel" id="notif-panel">
+  <div class="notif-panel-header">
+    <span class="notif-panel-title">Notifications</span>
+    <button class="btn-ghost btn-sm" onclick="markAllRead()" style="padding:4px 10px;font-size:12px">Mark all read</button>
+  </div>
+  <div class="notif-panel-body" id="notif-body"></div>
+</div>
+
+<!-- ═══════════════════════════
+     EMPLOYEE MODAL (Add / Edit)
+════════════════════════════ -->
+<div class="modal-overlay" id="emp-modal-overlay" onclick="closeEmpModal(event)">
+<div class="modal" id="emp-modal">
+  <div class="modal-header">
+    <div>
+      <div class="step-tag" id="emp-modal-tag">Add employee</div>
+      <h2 id="emp-modal-title">New household employee</h2>
+    </div>
+    <button class="modal-close" onclick="closeModal('emp-modal-overlay')">✕</button>
+  </div>
+  <div class="modal-body">
+
+    <div class="form-grid mb-16">
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Family name <span class="req">*</span></label>
+        <input class="form-input" id="emp-family-name" placeholder="UWIMANA">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Other name(s) <span class="req">*</span></label>
+        <input class="form-input" id="emp-other-name" placeholder="Alice">
+      </div>
+    </div>
+
+    <div class="form-grid mb-16">
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">NID / Passport <span class="req">*</span></label>
+        <input class="form-input text-mono" id="emp-nid" placeholder="119XXXXXXXXXXX">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Document type</label>
+        <select class="form-input" id="emp-doc-type">
+          <option value="national_id">National ID</option>
+          <option value="passport">Passport</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Upload NID / Passport document</label>
+      <div class="upload-zone" id="emp-upload-zone" onclick="simulateEmpUpload()">
+        <div style="text-align:center;padding:16px 0;cursor:pointer">
+          <div style="font-size:22px;color:var(--slate-lt);margin-bottom:6px">⬆</div>
+          <div style="font-size:13px;font-weight:500;color:var(--forest)" id="emp-upload-label">Click to upload ID document</div>
+          <div style="font-size:12px;color:var(--slate-lt)">JPEG, PNG, PDF · Max 5MB</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-lt);margin-bottom:14px">RSSB Information</div>
+
+    <div class="toggle-wrap mb-16" onclick="toggleRSSB()">
+      <div class="toggle" id="rssb-toggle"></div>
+      <div class="toggle-label" id="rssb-toggle-label">Employee has an RSSB number</div>
+    </div>
+
+    <div id="rssb-field" class="hidden">
+      <div class="form-group">
+        <label class="form-label">RSSB number</label>
+        <input class="form-input text-mono" id="emp-rssb" placeholder="XXXXXXXXZ">
+        <div class="form-hint">8 digits followed by a letter. Stored encrypted.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-lt);margin-bottom:14px">Salary Information</div>
+
+    <div class="choice-group row mb-16" id="salary-input-type-group">
+      <div class="choice-item selected" onclick="selectSalaryType(this,'net')" data-val="net" style="flex:1">
+        <div class="choice-radio"></div>
+        <div><div class="choice-label" style="font-size:13px">Net salary</div><div class="choice-sub">Amount you pay the employee</div></div>
+      </div>
+      <div class="choice-item" onclick="selectSalaryType(this,'gross')" data-val="gross" style="flex:1">
+        <div class="choice-radio"></div>
+        <div><div class="choice-label" style="font-size:13px">Gross salary</div><div class="choice-sub">Pre-deduction base</div></div>
+      </div>
+    </div>
+
+    <div class="form-grid-3">
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label" id="salary-label">Net salary (RWF) <span class="req">*</span></label>
+        <input class="form-input text-mono" id="emp-salary" type="number" placeholder="300000" min="0" step="1000" oninput="updateGrossPreview()">
+        <span class="gross-preview" id="emp-gross-preview" style="display:none"></span>
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Transport (RWF)</label>
+        <input class="form-input text-mono" id="emp-transport" type="number" placeholder="0" min="0" step="1000" value="0">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Other benefits (RWF)</label>
+        <input class="form-input text-mono" id="emp-benefits" type="number" placeholder="0" min="0" step="1000" value="0">
+      </div>
+    </div>
+
+    <div class="form-group mt-16">
+      <label class="form-label">Start date <span class="req">*</span></label>
+      <input class="form-input" id="emp-start-date" type="date">
+      <div class="form-hint">The date this employee started working for you.</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Notes (optional)</label>
+      <textarea class="form-input" id="emp-notes" placeholder="Any additional information about this employee..."></textarea>
+    </div>
+
+    <div id="emp-form-error" class="form-error hidden"></div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-outline" onclick="closeModal('emp-modal-overlay')">Cancel</button>
+    <button class="btn btn-primary" onclick="saveEmployee()" id="emp-save-btn">Save employee</button>
+  </div>
+</div>
+</div>
+
+
+<!-- ═══════════════════════════
+     TERMINATION MODAL
+════════════════════════════ -->
+<div class="modal-overlay" id="term-modal-overlay" onclick="closeTermModal(event)">
+<div class="modal confirm-modal" id="term-modal">
+  <div class="modal-header">
+    <div>
+      <div class="step-tag" style="color:var(--danger)">Termination</div>
+      <h2 id="term-modal-title">Terminate employee</h2>
+    </div>
+    <button class="modal-close" onclick="closeModal('term-modal-overlay')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="banner danger" style="margin-bottom:20px">
+      <div>
+        <div class="banner-title">This action affects payroll calculations</div>
+        <div class="banner-body">Terminal benefits will be applied to the employee's last payroll. Their RSSB and PAYE contributions will be calculated up to the termination date.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Termination date <span class="req">*</span></label>
+      <input class="form-input" id="term-date" type="date">
+      <div class="form-hint">The last day this employee worked. Terminal benefits apply on this date's payroll.</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Terminal benefits amount (RWF)</label>
+      <input class="form-input text-mono" id="term-benefits" type="number" placeholder="0" min="0" step="1000" value="0" oninput="updateTermPreview()">
+      <div class="form-hint">Any severance, gratuity, or end-of-contract payment. Enter 0 if none.</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Reason for termination</label>
+      <select class="form-input" id="term-reason" onchange="updateTermPreview()">
+        <option value="">Select reason</option>
+        <option value="end_of_contract">End of contract</option>
+        <option value="resignation">Resignation</option>
+        <option value="dismissal">Dismissal</option>
+        <option value="redundancy">Redundancy</option>
+        <option value="retirement">Retirement</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Additional notes</label>
+      <textarea class="form-input" id="term-notes" placeholder="Optional details about the termination..."></textarea>
+    </div>
+
+    <!-- Terminal benefits preview -->
+    <div class="term-warn-box" id="term-preview">
+      <div class="term-warn-title">
+        <span>⚠</span> Last payroll impact preview
+      </div>
+      <div id="term-preview-rows">
+        <div class="term-calc-row">
+          <span class="term-calc-label">Termination date</span>
+          <span class="term-calc-val" id="tp-date">—</span>
+        </div>
+        <div class="term-calc-row">
+          <span class="term-calc-label">Final gross salary (pro-rated)</span>
+          <span class="term-calc-val" id="tp-gross">—</span>
+        </div>
+        <div class="term-calc-row">
+          <span class="term-calc-label">Terminal benefits</span>
+          <span class="term-calc-val" id="tp-terminal">0 RWF</span>
+        </div>
+        <div class="term-calc-row">
+          <span class="term-calc-label">Maternity exempt (on terminal benefits)</span>
+          <span class="term-calc-val" id="tp-maternity-note">Terminal benefits excluded from maternity</span>
+        </div>
+        <div class="term-calc-row">
+          <span class="term-calc-label">Final net payable</span>
+          <span class="term-calc-val" id="tp-net">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-outline" onclick="closeModal('term-modal-overlay')">Cancel</button>
+    <button class="btn btn-danger" onclick="confirmTermination()" id="term-confirm-btn">
+      Confirm termination
+    </button>
+  </div>
+</div>
+</div>
+
+
+<!-- ═══════════════════════════
+     PROFILE EDIT MODAL
+════════════════════════════ -->
+<div class="modal-overlay" id="profile-modal-overlay" onclick="closeProfileModal(event)">
+<div class="modal" id="profile-modal">
+  <div class="modal-header">
+    <div>
+      <div class="step-tag">Edit profile</div>
+      <h2>Update your information</h2>
+    </div>
+    <button class="modal-close" onclick="closeModal('profile-modal-overlay')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="form-grid mb-16">
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Full name <span class="req">*</span></label>
+        <input class="form-input" id="prof-fullname" value="">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Phone number</label>
+        <div class="input-group">
+          <span class="input-prefix">+250</span>
+          <input class="form-input" id="prof-phone" value="">
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Declaration scope</label>
+      <select class="form-input" id="prof-scope">
+        <option value="paye_rssb" selected>PAYE + RSSB contributions</option>
+        <option value="paye_only">PAYE only</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Ishema phone number</label>
+      <div class="input-group">
+        <span class="input-prefix">+250</span>
+        <input class="form-input" id="prof-ishema-phone" placeholder="78X XXX XXX">
+      </div>
+      <div class="form-hint">The phone number registered on your RRA Ishema account.</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">RSSB number</label>
+      <input class="form-input text-mono" id="prof-rssb" placeholder="Leave blank if none">
+      <div class="form-hint">Stored encrypted. Only used for Ishema export.</div>
+    </div>
+    <div id="prof-error" style="display:none;color:var(--danger);font-size:13px;margin-top:8px;padding:8px 12px;background:var(--danger-lt);border-radius:8px"></div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-outline" onclick="closeModal('profile-modal-overlay')">Cancel</button>
+    <button class="btn btn-primary" onclick="saveProfile()" id="prof-save-btn">Save changes</button>
+  </div>
+</div>
+</div>
+
+
+<!-- ═══════════════════════════
+     MONTHLY NOTIFICATION MODAL
+════════════════════════════ -->
+<div class="modal-overlay" id="monthly-modal-overlay" onclick="closeMonthlyModal(event)">
+<div class="modal confirm-modal" id="monthly-modal">
+  <div class="modal-header">
+    <div>
+      <div class="step-tag">Monthly review</div>
+      <h2>Information confirmation</h2>
+    </div>
+    <button class="modal-close" onclick="closeModal('monthly-modal-overlay')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div style="text-align:center;padding:10px 0 20px">
+      <div style="font-size:36px;margin-bottom:12px">📬</div>
+      <p style="font-size:14px;color:var(--slate);line-height:1.6">
+        It's the start of a new payroll period. Please confirm whether any of your
+        employer or employee information has changed for
+        <strong style="color:var(--forest)" id="monthly-period-label">March 2026</strong>.
+      </p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="choice-item" onclick="selectMonthlyResponse(this,'no')" id="monthly-no-opt">
+        <div class="choice-radio"></div>
+        <div>
+          <div class="choice-label">No changes — everything is the same</div>
+          <div class="choice-sub">I confirm my employer profile and employee details are unchanged</div>
+        </div>
+      </div>
+      <div class="choice-item" onclick="selectMonthlyResponse(this,'yes')" id="monthly-yes-opt">
+        <div class="choice-radio"></div>
+        <div>
+          <div class="choice-label">Yes, I have changes to report</div>
+          <div class="choice-sub">I need to update salary, employee, or profile information</div>
+        </div>
+      </div>
+    </div>
+    <div id="monthly-response-val" style="display:none"></div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-outline" onclick="closeModal('monthly-modal-overlay')">Later</button>
+    <button class="btn btn-primary" onclick="submitMonthlyResponse()" id="monthly-submit-btn" disabled>Confirm response</button>
+  </div>
+</div>
+</div>
+
+
+
+<!-- ═══════════════════════════
+     CONFIRM ACTION MODAL (cancel termination / reinstate)
+════════════════════════════ -->
+<div class="modal-overlay" id="remove-modal-overlay" onclick="if(event.target===this)closeModal('remove-modal-overlay')">
+<div class="modal confirm-modal" id="remove-modal">
+  <div class="modal-body" style="text-align:center;padding:32px 28px 20px">
+    <div class="confirm-icon warn" style="margin-bottom:16px">↩</div>
+    <h2 id="remove-modal-title" style="margin-bottom:8px">Confirm action</h2>
+    <p id="remove-modal-msg" style="font-size:14px;color:var(--slate);margin-bottom:24px;line-height:1.6"></p>
+  </div>
+  <div class="modal-footer" style="justify-content:center;gap:10px;padding-bottom:24px">
+    <button class="btn btn-outline" onclick="closeModal('remove-modal-overlay')">Cancel</button>
+    <button class="btn btn-primary" id="remove-modal-confirm-btn">Confirm</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════
+     MAIN APP SCREEN
+════════════════════════════ -->
+<div id="onboarding-screen" style="display:none">
+  <div class="onb-shell">
+    <div class="onb-card">
+      <div class="onb-progress"><div class="onb-progress-bar" id="onb-progress-bar" style="width:16%"></div></div>
+
+      <!-- Step header -->
+      <div class="onb-head">
+        <div class="onb-step-label" id="onb-step-label">Step 1 of 6</div>
+        <div class="onb-title" id="onb-title">Welcome to Visions Talents</div>
+        <div class="onb-sub" id="onb-sub">Let's set up your employer profile. This takes about 5 minutes.</div>
+      </div>
+
+      <!-- Step body -->
+      <div class="onb-body">
+        <div id="onb-error" class="onb-error"></div>
+
+        <!-- STEP 1: Basic profile -->
+        <div id="onb-step-1">
+          <div class="onb-group">
+            <label class="onb-label">Full name <span class="req">*</span></label>
+            <input class="onb-input" id="onb-fullname" type="text" placeholder="Your full name">
+          </div>
+          <div class="onb-group">
+            <label class="onb-label">Phone number <span class="req">*</span></label>
+            <input class="onb-input" id="onb-phone" type="tel" placeholder="+250 7XX XXX XXX">
+            <div class="onb-hint">Rwanda mobile number in the format +250XXXXXXXXX</div>
+          </div>
+          <div class="onb-group">
+            <label class="onb-label">What would you like to declare?</label>
+            <div class="onb-choices" id="onb-decl-choices">
+              <div class="onb-choice" onclick="selectChoice('onb-decl','household_only',this)">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">Household employees only</div><div class="onb-choice-sub">Declare PAYE and RSSB for household staff</div></div>
+              </div>
+              <div class="onb-choice" onclick="selectChoice('onb-decl','personal_income',this)">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">Personal income only</div><div class="onb-choice-sub">Declare your personal income to RRA</div></div>
+              </div>
+              <div class="onb-choice" onclick="selectChoice('onb-decl','both',this)">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">Both household employees and personal income</div><div class="onb-choice-sub">Comprehensive declaration for all obligations</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Declaration scope -->
+        <div id="onb-step-2" style="display:none">
+          <div class="onb-group">
+            <label class="onb-label">Which taxes will you declare for your employees?</label>
+            <div class="onb-choices" id="onb-scope-choices">
+              <div class="onb-choice" onclick="selectChoice('onb-scope','paye_rssb',this)">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">PAYE + RSSB contributions</div><div class="onb-choice-sub">Income tax plus pension and maternity contributions — most common for household employers</div></div>
+              </div>
+              <div class="onb-choice" onclick="selectChoice('onb-scope','paye_only',this)">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">PAYE only</div><div class="onb-choice-sub">Income tax only — if your employees are not registered with RSSB</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: TIN information -->
+        <div id="onb-step-3" style="display:none">
+          <div class="onb-group">
+            <label class="onb-label">Do you have a TIN (Tax Identification Number)?</label>
+            <div class="onb-choices" id="onb-tin-choices">
+              <div class="onb-choice" onclick="selectChoice('onb-tin','yes',this);document.getElementById('onb-tin-details').style.display='block'">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">Yes, I have a TIN</div></div>
+              </div>
+              <div class="onb-choice" onclick="selectChoice('onb-tin','no',this);document.getElementById('onb-tin-details').style.display='none'">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">No, I do not have a TIN</div></div>
+              </div>
+            </div>
+          </div>
+          <div id="onb-tin-details" style="display:none">
+            <div class="onb-group">
+              <label class="onb-label">My TIN was registered for</label>
+              <select class="onb-select" id="onb-tin-type">
+                <option value="">Select...</option>
+                <option value="personal">Personal use</option>
+                <option value="business">Business purposes</option>
+              </select>
+            </div>
+            <div class="onb-group">
+              <label class="onb-label">TIN number</label>
+              <input class="onb-input text-mono" id="onb-tin-number" type="text" placeholder="9-digit TIN number">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: RSSB information -->
+        <div id="onb-step-4" style="display:none">
+          <div class="onb-group">
+            <label class="onb-label">Have you ever worked in Rwanda?</label>
+            <div class="onb-choices" id="onb-worked-choices">
+              <div class="onb-choice" onclick="selectChoice('onb-worked','yes',this)">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">Yes</div></div>
+              </div>
+              <div class="onb-choice" onclick="selectChoice('onb-worked','no',this)">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">No</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="onb-group">
+            <label class="onb-label">Have you ever been on payroll in Rwanda and had an RSSB number?</label>
+            <div class="onb-choices" id="onb-rssb-choices">
+              <div class="onb-choice" onclick="selectChoice('onb-rssb','yes',this);document.getElementById('onb-rssb-number-row').style.display='block'">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">Yes</div></div>
+              </div>
+              <div class="onb-choice" onclick="selectChoice('onb-rssb','no',this);document.getElementById('onb-rssb-number-row').style.display='none'">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">No</div></div>
+              </div>
+            </div>
+          </div>
+          <div id="onb-rssb-number-row" style="display:none">
+            <div class="onb-group">
+              <label class="onb-label">Your RSSB number</label>
+              <input class="onb-input text-mono" id="onb-rssb-number" type="text" placeholder="e.g. 1234567A">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: Ishema history -->
+        <div id="onb-step-5" style="display:none">
+          <div class="onb-group">
+            <label class="onb-label">Do you have an Ishema account (RRA's online tax portal)?</label>
+            <div class="onb-choices" id="onb-ishema-choices">
+              <div class="onb-choice" onclick="selectChoice('onb-ishema','used_before',this);document.getElementById('onb-ishema-phone-row').style.display='block'">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">Yes — I have used it to declare my employees' taxes</div></div>
+              </div>
+              <div class="onb-choice" onclick="selectChoice('onb-ishema','has_unused',this);document.getElementById('onb-ishema-phone-row').style.display='block'">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">Yes — I have an account but never used it</div></div>
+              </div>
+              <div class="onb-choice" onclick="selectChoice('onb-ishema','none',this);document.getElementById('onb-ishema-phone-row').style.display='none'">
+                <div class="onb-choice-radio"></div>
+                <div><div class="onb-choice-text">No, I do not have an Ishema account</div></div>
+              </div>
+            </div>
+          </div>
+          <div id="onb-ishema-phone-row" style="display:none">
+            <div class="onb-group">
+              <label class="onb-label">Phone number registered on Ishema</label>
+              <input class="onb-input" id="onb-ishema-phone" type="tel" placeholder="+250 7XX XXX XXX">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 6: Ready -->
+        <div id="onb-step-6" style="display:none;text-align:center;padding:20px 0">
+          <div style="width:64px;height:64px;background:var(--success-lt);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px">✓</div>
+          <div style="font-size:18px;font-weight:600;color:var(--forest-2);margin-bottom:8px">Profile complete</div>
+          <div style="font-size:13px;color:var(--slate-lt);line-height:1.6;margin-bottom:24px">Your employer profile has been saved. Now add your household employees to begin calculating payroll.</div>
+          <div style="background:var(--ivory-2);border-radius:var(--radius-lg);padding:16px 20px;text-align:left">
+            <div style="font-size:12px;font-weight:600;color:var(--forest);margin-bottom:8px">What happens next</div>
+            <div style="font-size:12px;color:var(--slate);line-height:1.8">
+              1. Add your employees with their names, NID, and salary<br>
+              2. Run payroll — the system calculates PAYE, Pension, Maternity, and CBHI automatically<br>
+              3. Visions Talents generates the Ishema file and shares your payment summary by the 15th
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer navigation -->
+      <div class="onb-footer">
+        <button class="btn btn-outline" id="onb-back-btn" onclick="onbBack()" style="visibility:hidden">← Back</button>
+        <div style="font-size:12px;color:var(--slate-lt)" id="onb-step-counter">Step 1 of 6</div>
+        <button class="btn btn-primary" id="onb-next-btn" onclick="onbNext()">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="auth-screen" class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-logo">Visions Talents</div>
+      <div class="auth-tagline">Household Payroll Platform · Rwanda</div>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login"    onclick="switchAuthTab('login')">Sign in</button>
+      <button class="auth-tab"        id="tab-register" onclick="switchAuthTab('register')">Create account</button>
+    </div>
+    <div class="auth-body">
+      <div id="auth-login-form">
+        <div id="login-error" class="auth-error"></div>
+        <div id="login-success" class="auth-success"></div>
+        <div class="auth-form-group">
+          <label class="auth-label">Email address</label>
+          <input class="auth-input" id="login-email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="auth-form-group">
+          <label class="auth-label">Password</label>
+          <input class="auth-input" id="login-password" type="password" placeholder="Your password">
+        </div>
+        <button class="auth-btn" id="login-btn" onclick="doLogin()">Sign in to your account</button>
+        <div class="auth-footer">Forgot your password? <span style="color:var(--forest-3);cursor:pointer;font-weight:500" onclick="switchAuthTab('reset')">Reset it here</span></div>
+      </div>
+      <div id="auth-register-form" style="display:none">
+        <div id="register-error" class="auth-error"></div>
+        <div id="register-success" class="auth-success"></div>
+        <div class="auth-form-group"><label class="auth-label">Full name</label><input class="auth-input" id="reg-name" type="text" placeholder="Your full name"></div>
+        <div class="auth-form-group"><label class="auth-label">Email address</label><input class="auth-input" id="reg-email" type="email" placeholder="you@example.com"></div>
+        <div class="auth-form-group"><label class="auth-label">Password</label><input class="auth-input" id="reg-password" type="password" placeholder="Create a password"><div class="password-hint">Min 8 characters with a capital letter, number and symbol</div></div>
+        <div class="auth-form-group"><label class="auth-label">Confirm password</label><input class="auth-input" id="reg-password2" type="password" placeholder="Repeat your password"></div>
+        <button class="auth-btn" id="register-btn" onclick="doRegister()">Create my account</button>
+        <div class="auth-footer">Your data is stored securely in compliance with Rwanda data protection law.</div>
+      </div>
+      <div id="auth-reset-form" style="display:none">
+        <div id="reset-error" class="auth-error"></div>
+        <div id="reset-success" class="auth-success"></div>
+        <p style="font-size:13px;color:var(--slate);margin-bottom:20px;line-height:1.6">Enter your email and we will send you a reset link. The link expires after 30 minutes.</p>
+        <div class="auth-form-group"><label class="auth-label">Email address</label><input class="auth-input" id="reset-email" type="email" placeholder="you@example.com"></div>
+        <button class="auth-btn" id="reset-btn" onclick="doResetRequest()">Send reset link</button>
+        <div class="auth-footer"><span style="color:var(--forest-3);cursor:pointer;font-weight:500" onclick="switchAuthTab('login')">Back to sign in</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="screen" id="screen-main" style="display:none">
+
+
+<!-- ═══════════════════════════════════════
+     ONBOARDING WIZARD
+════════════════════════════════════════ -->
+
+<div class="app-shell" id="app-shell" style="display:none">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-logo" onclick="showPage('dashboard')">
+      <div style="display:flex;align-items:center;gap:3px">
+        <span style="display:inline-block;width:8px;height:8px;background:#009933;border-radius:50%"></span>
+        <span style="display:inline-block;width:8px;height:8px;background:#00A86B;border-radius:50%"></span>
+      </div>
+      <span class="wordmark">Visions Talents</span>
+      <span class="period-badge" id="topbar-period"></span>
+    </div>
+
+    <nav class="topnav">
+      <button class="topnav-item active" id="nav-dashboard"   onclick="showPage('dashboard')">Dashboard</button>
+      <button class="topnav-item"        id="nav-analytics"   onclick="showPage('analytics')">Analytics</button>
+      <button class="topnav-item"        id="nav-employees"   onclick="showPage('employees')">Employees</button>
+      <button class="topnav-item"        id="nav-payroll"     onclick="showPage('payroll')">Payroll</button>
+      <button class="topnav-item"        id="nav-declaration" onclick="showPage('declaration')">Declaration</button>
+      <button class="topnav-item"        id="nav-profile"     onclick="showPage('profile')">Profile</button>
+      <button class="topnav-item"        id="nav-settings"    onclick="showPage('settings')">Settings</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="notif-bell" onclick="toggleNotifPanel()" id="notif-bell-btn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 1a4 4 0 014 4v3l2 2H2l2-2V5a4 4 0 014-4z"/>
+          <path d="M6 12a2 2 0 004 0"/>
+        </svg>
+        <div class="notif-dot" id="notif-dot"></div>
+      </div>
+      <div class="user-menu-wrap" id="user-menu-wrap">
+        <div class="avatar-btn" id="avatar-btn" onclick="toggleUserMenu()">?</div>
+        <div class="user-menu" id="user-menu">
+          <div class="user-menu-header">
+            <div class="user-menu-avatar" id="um-avatar">?</div>
+            <div>
+              <div class="user-menu-name" id="um-name"></div>
+              <div class="user-menu-email" id="um-email"></div>
+            </div>
+          </div>
+          <div style="padding:6px 0">
+            <button class="user-menu-item" onclick="userMenuGo('profile')">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7.5" cy="5" r="3"/><path d="M1.5 13.5c0-3.3 2.7-5 6-5s6 1.7 6 5"/></svg>
+              My profile
+            </button>
+            <button class="user-menu-item" onclick="userMenuGo('settings')">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7.5" cy="7.5" r="2"/><path d="M7.5 1v1.5M7.5 12.5V14M1 7.5h1.5M12.5 7.5H14M2.9 2.9l1.1 1.1M11 11l1.1 1.1M2.9 12.1L4 11M11 4l1.1-1.1"/></svg>
+              Settings
+            </button>
+            <button class="user-menu-item" onclick="userMenuGo('analytics')">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="8" width="3" height="6" rx="1"/><rect x="6" y="5" width="3" height="9" rx="1"/><rect x="11" y="2" width="3" height="12" rx="1"/></svg>
+              Analytics
+            </button>
+            <button class="user-menu-item" onclick="userMenuGo('employees')">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5" cy="5" r="2.5"/><path d="M1 13c0-2.8 1.8-4 4-4s4 1.2 4 4"/><circle cx="11.5" cy="5" r="2"/><path d="M13.5 12.5c0-2-1.2-3.5-3-3.5"/></svg>
+              Employees
+            </button>
+            <button class="user-menu-item" onclick="userMenuGo('payroll')">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="3" width="13" height="9" rx="1.5"/><path d="M4 7.5h7M4 10h4"/></svg>
+              Run payroll
+            </button>
+          </div>
+          <div class="user-menu-divider"></div>
+          <div style="padding:6px 0 8px">
+            <button class="user-menu-item danger" onclick="doSignOut()">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5.5 7.5H13M10.5 5l2.5 2.5-2.5 2.5"/><path d="M7.5 2H3a1 1 0 00-1 1v9a1 1 0 001 1h4.5"/></svg>
+              Sign out
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-content">
+
+    <!-- ═══ DASHBOARD PAGE ═══ -->
+    <div id="page-dashboard">
+      <div class="monthly-banner" id="monthly-banner">
+        <div class="monthly-banner-icon">📬</div>
+        <div>
+          <h3>Monthly review — March 2026</h3>
+          <p>The new payroll period has started. Are there any changes to your employer or employee information this month?</p>
+          <div class="monthly-actions">
+            <button class="btn btn-gold btn-sm" onclick="openMonthlyModal()">Respond now</button>
+            <button class="btn btn-ghost btn-sm" style="color:rgba(255,255,255,.5)" onclick="dismissBanner()">Remind me later</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <div class="step-tag">Employer dashboard</div>
+          <h2 id="dash-welcome">Welcome back</h2>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-value" id="dash-active-count">0</div>
+          <div class="dash-card-label">Active employees</div>
+          <div class="dash-card-sub" id="dash-employee-sub">Add your first employee to begin</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-label" id="dash-period-label">Current period</div>
+          <div class="dash-card-value" style="font-size:15px;padding-top:5px">
+            <span class="tag tag-rssb" id="dash-period-status">Not started</span>
+          </div>
+          <div class="dash-card-sub" id="dash-period-sub">Add employees to begin</div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-label">RRA deadline</div>
+          <div class="dash-card-value" style="font-size:18px;color:var(--forest-3)" id="dash-deadline-val">15th of month</div>
+          <div class="dash-card-sub" id="dash-deadline-sub">Payroll due by 15th</div>
+        </div>
+      </div>
+
+      <div class="flex-between mb-16">
+        <h3>Quick actions</h3>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="showPage('payroll')" id="dash-run-payroll-btn">Run payroll →</button>
+        <button class="btn btn-outline" onclick="showPage('employees')">Manage employees</button>
+        <button class="btn btn-outline" onclick="showPage('declaration')">Ishema export</button>
+      </div>
+
+      <div class="flex-between mb-16">
+        <h3>Payroll history</h3>
+      </div>
+      <div id="dash-period-history"><div style="font-size:13px;color:var(--slate-lt);padding:12px 0">No payroll history yet.</div></div>
+
+    </div>
+
+    <!-- ═══ EMPLOYEES PAGE ═══ -->
+    <div id="page-employees" class="hidden">
+      <div class="section-header">
+        <div>
+          <div class="step-tag">Phase 2 · Employee Management</div>
+          <h2>Your household employees</h2>
+          <p style="margin-top:4px">Add, edit, or terminate employees. Terminated employees appear in the last payroll they are active for.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openAddEmployee()">
+          + Add employee
+        </button>
+      </div>
+
+      <div id="active-employees-section">
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-lt);margin-bottom:10px" id="emp-active-label">Active (0)</div>
+        <div class="employee-grid" id="employee-grid-active"></div>
+      </div>
+
+      <div id="terminated-employees-section">
+        <div class="divider"></div>
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-lt);margin-bottom:10px">Terminated / Scheduled</div>
+        <div class="employee-grid" id="employee-grid-terminated"></div>
+      </div>
+    </div>
+
+    <!-- ═══ PAYROLL PAGE ═══ -->
+    <div id="page-payroll" class="hidden">
+      <div class="section-header">
+        <div>
+          <div class="step-tag">Phase 3 · Payroll Calculation</div>
+          <h2>Payroll — March 2026</h2>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="alert('Payroll calculation runs — see previous session for full engine')">Calculate all</button>
+      </div>
+      <div class="banner info">
+        <div><div class="banner-title" id="dash-payroll-banner-title">Payroll calculated</div><div class="banner-body" id="dash-payroll-banner-body">Payroll has been calculated. Ready for Ishema export.</div></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px">
+        <button class="btn btn-primary" onclick="showPage('declaration')">Generate Ishema file →</button>
+      </div>
+    </div>
+
+    <!-- ═══ DECLARATION PAGE ═══ -->
+    <div id="page-declaration" class="hidden">
+      <div class="section-header">
+        <div>
+          <div class="step-tag">Phase 4 · Tax Declaration</div>
+          <h2 id="decl-page-title">Declaration</h2>
+        </div>
+        <button class="btn btn-sm operator-only-btn" onclick="openIshemaAdmin()"
+          style="background:var(--forest);color:white;font-size:11px;padding:6px 12px;border-radius:6px;display:flex;align-items:center;gap:6px"
+          title="Visions Talents operators only">
+          ⚙ Operator settings
+        </button>
+      </div>
+
+      <!-- OPERATOR-ONLY view (default) -->
+      <div id="decl-operator-only" style="display:block">
+        <div class="banner info">
+          <div>
+            <div class="banner-title" style="color:var(--forest)">Visions Talents generates this file for you</div>
+            <div class="banner-body">Your payroll has been calculated and verified. The Visions Talents team will generate your Ishema annexure file and notify you when it is ready for submission to RRA. You do not need to take any action here.</div>
+          </div>
+        </div>
+        <div style="background:var(--ivory-2);border:1.5px solid var(--ivory-3);border-radius:var(--radius-lg);padding:24px;margin-top:16px">
+          <div style="font-size:13px;font-weight:600;color:var(--forest);margin-bottom:14px" id="decl-period-title">Current period — Declaration Summary</div>
+          <div style="display:flex;flex-direction:column;gap:8px" id="decl-summary-rows">
+            <div style="font-size:13px;color:var(--slate-lt);padding:12px 0;text-align:center">Run payroll first to see declaration summary.</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding:14px 18px;background:var(--lavender);border-radius:var(--radius);font-size:13px;color:var(--forest-2)">
+          <strong>What happens next:</strong> Visions Talents will generate your Ishema file and file it with RRA on your behalf. You will receive a notification when each step is complete.
+        </div>
+
+        <!-- Declaration pipeline status for client -->
+        <div style="margin-top:16px;background:var(--white);border:1.5px solid var(--ivory-3);border-radius:var(--radius-lg);overflow:hidden">
+          <div style="padding:14px 18px;background:var(--ivory-2);border-bottom:1px solid var(--ivory-3);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-lt)">Your filing status this month</div>
+          <div style="padding:16px 18px" id="client-pipeline-status">
+            <div style="font-size:13px;color:var(--slate-lt)">Loading status...</div>
+          </div>
+        </div>
+
+        <!-- Taxes paid confirmation (shown only when filed) -->
+        <div id="taxes-due-section" style="display:none;margin-top:16px">
+          <div class="banner info">
+            <div>
+              <div class="banner-title">Your declaration has been filed — taxes are due</div>
+              <div class="banner-body">Visions Talents has submitted your declaration to RRA. Please pay your taxes before the 15th, then confirm payment below.</div>
+            </div>
+          </div>
+          <div style="margin-top:12px;text-align:right">
+            <button class="btn btn-primary" onclick="confirmTaxesPaid()">✓ Confirm taxes paid</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLIENT SELF-SERVICE view (when operator enables it) -->
+      <div id="decl-client-enabled" style="display:none">
+        <div class="banner success"><div><div class="banner-title">Self-service enabled for your account</div><div class="banner-body">Visions Talents has enabled Ishema file generation for your account. You can download your file directly.</div></div></div>
+        <div style="background:var(--forest);border-radius:var(--radius-xl);padding:28px;color:white;margin-top:16px">
+          <div style="font-size:14px;font-weight:600;color:#89FB89;margin-bottom:16px" id="decl-client-period-title">Current period — Declaration Summary</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.1)"><span style="color:rgba(255,255,255,0.6)">Grand total to declare</span><span style="font-family:var(--mono);color:#89FB89;font-size:18px;font-weight:600" id="decl-total-2">0 RWF</span></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:16px">
+          <button class="btn btn-lg" style="flex:1;justify-content:center;background:var(--forest-3);color:white" onclick="alert('Downloading Ishema Excel annexure...')">⬇ Download Ishema file</button>
+          <button class="btn btn-outline" onclick="window.open('https://ishema.rra.gov.rw','_blank')">Open Ishema ↗</button>
+        </div>
+        <div style="margin-top:12px;padding:12px 16px;background:var(--lavender);border-radius:var(--radius);font-size:12px;color:var(--forest-2)">
+          After uploading to Ishema, return here to confirm your declaration was submitted.
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px">
+          <button class="btn btn-outline btn-sm" onclick="confirmDeclaration()">✓ Confirm declaration submitted to RRA</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PROFILE PAGE ═══ -->
+    <div id="page-profile" class="hidden">
+      <div class="section-header">
+        <div>
+          <div class="step-tag">Employer Profile</div>
+          <h2>Your account information</h2>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-card-header">
+          <div class="profile-avatar-lg" id="profile-avatar-lg">?</div>
+          <div>
+            <div class="profile-name" id="profile-name-display"></div>
+            <div class="profile-email" id="profile-email-display"></div>
+          </div>
+          <button class="profile-edit-btn" onclick="openProfileEdit()">Edit profile</button>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title" style="display:flex;justify-content:space-between;align-items:center">
+            Personal information
+            <button class="btn btn-outline btn-sm" onclick="openProfileEdit()">Edit</button>
+          </div>
+          <div class="profile-row"><span class="profile-row-label">Full name</span><span class="profile-row-val" id="pv-fullname"></span></div>
+          <div class="profile-row"><span class="profile-row-label">Phone</span><span class="profile-row-val" id="pv-phone">Not provided</span></div>
+          <div class="profile-row" style="align-items:flex-start;padding:10px 0">
+            <span class="profile-row-label">ID document</span>
+            <div style="text-align:right">
+              <div id="pv-id-doc" style="font-size:13px;color:var(--slate-lt);margin-bottom:6px">Not uploaded</div>
+              <label style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--forest);background:var(--ivory-2);border:1px solid var(--ivory-3);padding:5px 12px;border-radius:var(--radius)">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6.5 10V2M3 5l3.5-3.5L10 5"/><path d="M1 11h11"/></svg>
+                Upload ID / Passport
+                <input type="file" id="id-doc-upload" accept=".jpg,.jpeg,.png,.pdf" style="display:none" onchange="handleIdUpload(this)">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title" style="display:flex;justify-content:space-between;align-items:center">
+            Declaration settings
+            <button class="btn btn-outline btn-sm" onclick="openDeclarationEdit()">Edit</button>
+          </div>
+          <div class="profile-row"><span class="profile-row-label">Declaration type</span><span class="profile-row-val muted" id="pv-decl-type">Complete onboarding to set</span></div>
+          <div class="profile-row"><span class="profile-row-label">Scope</span><span class="profile-row-val muted" id="pv-scope">Not set</span></div>
+          <div class="profile-row" style="align-items:flex-start;padding:10px 0">
+            <span class="profile-row-label">TIN number</span>
+            <div style="text-align:right">
+              <div id="pv-tin" style="font-size:13px;color:var(--slate-lt);margin-bottom:6px">Not provided</div>
+              <div style="display:flex;gap:6px;justify-content:flex-end">
+                <input type="text" id="tin-input" placeholder="Enter TIN number" style="font-size:12px;padding:5px 10px;border:1px solid var(--ivory-3);border-radius:var(--radius);font-family:var(--mono);width:140px;color:var(--forest)">
+                <button class="btn btn-outline btn-sm" onclick="saveTIN()">Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title" style="display:flex;justify-content:space-between;align-items:center">
+            RSSB & Ishema
+            <button class="btn btn-outline btn-sm" onclick="openRssbEdit()">Edit</button>
+          </div>
+          <div class="profile-row"><span class="profile-row-label">RSSB number</span><span class="profile-row-val muted" id="pv-rssb">Not provided</span></div>
+          <div class="profile-row"><span class="profile-row-label">Ishema account</span><span class="profile-row-val muted" id="pv-ishema">Not provided</span></div>
+          <div class="profile-row"><span class="profile-row-label">Ishema phone</span><span class="profile-row-val muted" id="pv-ishema-phone">—</span></div>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title">Monthly review history</div>
+          <div id="monthly-review-log">
+            <div class="profile-row"><span class="profile-row-label" style="font-style:italic;color:var(--slate-lt)">No monthly reviews yet</span></div>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-title">Activity log</div>
+          <div id="profile-audit-log" style="font-size:12px;color:var(--slate-lt);line-height:2">
+            <div style="padding:8px 0;border-bottom:1px solid var(--ivory-2)" id="audit-log-list">
+              <span style="font-style:italic">No activity recorded yet.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+
+
+    <!-- ═══ ANALYTICS PAGE ═══ -->
+    <div id="page-analytics" class="hidden">
+      <div class="section-header" style="margin-bottom:20px">
+        <div>
+          <div class="step-tag">Analytics</div>
+          <h2>Payroll & tax overview</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <select class="year-select" id="analytics-year" onchange="renderAnalytics()">
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="exportAnalytics()">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6.5 1v8M3 6l3.5 3.5L10 6"/><path d="M1 11h11"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI cards -->
+      <div class="analytics-grid" id="analytics-kpis"></div>
+
+      <!-- Period filter -->
+      <div class="chart-filters" id="period-filters"></div>
+
+      <!-- Main stacked bar chart -->
+      <div class="chart-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div class="chart-title">Monthly cost breakdown</div>
+            <div class="chart-sub">Total employer cost per month — salaries, benefits, and taxes</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-monthly" height="220" style="width:100%;display:block"></canvas>
+        </div>
+        <div class="legend" id="chart-monthly-legend"></div>
+      </div>
+
+      <!-- Two column: tax breakdown + employee comparison -->
+      <div class="analytics-two-col">
+        <div class="chart-card" style="margin-bottom:0">
+          <div class="chart-title">Tax composition</div>
+          <div class="chart-sub">How taxes split across categories (YTD)</div>
+          <div class="chart-wrap">
+            <canvas id="chart-donut" height="200" style="width:100%;display:block"></canvas>
+          </div>
+          <div class="legend" id="chart-donut-legend" style="justify-content:center"></div>
+        </div>
+        <div class="chart-card" style="margin-bottom:0">
+          <div class="chart-title">Month-on-month trend</div>
+          <div class="chart-sub">Total cost trend — all employees</div>
+          <div class="chart-wrap">
+            <canvas id="chart-trend" height="200" style="width:100%;display:block"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Per-employee breakdown -->
+      <div class="chart-card" style="margin-top:16px">
+        <div class="chart-title">Cost per employee</div>
+        <div class="chart-sub">Total employer cost (salary + taxes + contributions) year to date</div>
+        <div class="emp-breakdown" id="emp-breakdown-list"></div>
+      </div>
+
+      <!-- Detailed monthly table -->
+      <div class="chart-card">
+        <div class="chart-title">Monthly detail table</div>
+        <div class="chart-sub">Full breakdown by category for each month declared</div>
+        <div style="overflow-x:auto">
+          <table id="analytics-table" style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead id="analytics-table-head"></thead>
+            <tbody id="analytics-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SETTINGS PAGE ═══ -->
+    <div id="page-settings" class="hidden">
+      <div class="section-header">
+        <div>
+          <div class="step-tag">Account settings</div>
+          <h2>Settings</h2>
+        </div>
+      </div>
+
+      <!-- Notification reminder dates -->
+      <div class="settings-section">
+        <div class="settings-section-header">
+          📅 Reminder schedule
+        </div>
+        <div style="padding:18px 20px">
+          <div style="font-size:13px;color:var(--slate);margin-bottom:16px;line-height:1.6">
+            Choose which days of the month Visions Talents sends you reminders. By default you receive a reminder on the <strong>1st</strong> of each month. You can add earlier reminders so you have time to prepare before the RRA deadline.
+          </div>
+
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-lt);margin-bottom:10px">Monthly review reminder</div>
+          <div class="day-pills" id="review-day-pills"></div>
+          <div style="font-size:12px;color:var(--slate-lt);margin-top:8px">Sent on the 1st working day of the month by default. Add earlier dates if you want a heads-up before month-end.</div>
+
+          <hr class="divider" style="margin:20px 0">
+
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-lt);margin-bottom:10px">RRA declaration deadline reminder</div>
+          <div class="day-pills" id="deadline-day-pills"></div>
+          <div style="font-size:12px;color:var(--slate-lt);margin-top:8px">RRA deadline is the 15th of each month. Reminders are sent on selected days before the deadline.</div>
+
+          <div style="margin-top:20px;display:flex;justify-content:flex-end">
+            <button class="btn btn-primary btn-sm" onclick="saveReminderSettings()">Save reminder schedule</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notification preferences -->
+      <div class="settings-section">
+        <div class="settings-section-header">🔔 Notification preferences</div>
+        <div class="settings-row">
+          <div><div class="settings-label">Email notifications</div><div class="settings-sub">Receive reminders and alerts by email</div></div>
+          <div class="toggle" id="toggle-email" onclick="toggleSetting(this)" style="cursor:pointer"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label">WhatsApp notifications</div><div class="settings-sub">Receive reminders and alerts via WhatsApp</div></div>
+          <div class="toggle on" id="toggle-whatsapp" onclick="toggleSetting(this)" style="cursor:pointer"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label">Monthly review notification</div><div class="settings-sub">Ask for confirmation at the start of each payroll period</div></div>
+          <div class="toggle on" id="toggle-monthly" onclick="toggleSetting(this)" style="cursor:pointer"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label">Deadline reminder notification</div><div class="settings-sub">Remind me before the RRA monthly deadline</div></div>
+          <div class="toggle on" id="toggle-deadline" onclick="toggleSetting(this)" style="cursor:pointer"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+
+      <!-- Declaration scope -->
+      <div class="settings-section">
+        <div class="settings-section-header">⚙ Declaration settings</div>
+        <div class="settings-row">
+          <div><div class="settings-label">Declaration scope</div><div class="settings-sub">PAYE only or PAYE + RSSB contributions</div></div>
+          <select class="form-input" style="width:auto;padding:6px 12px;font-size:13px" id="settings-scope">
+            <option value="paye_rssb" selected>PAYE + RSSB</option>
+            <option value="paye_only">PAYE only</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label">Default salary input type</div><div class="settings-sub">Net or gross when adding employees</div></div>
+          <select class="form-input" style="width:auto;padding:6px 12px;font-size:13px" id="settings-salary-type">
+            <option value="net" selected>Net salary</option>
+            <option value="gross">Gross salary</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .app-content -->
+</div><!-- .app-shell -->
+</div><!-- #screen-main -->
+
+
+<script>
+
+// ════════════════════════════════════════════════
+// AUTH STATE
+// ════════════════════════════════════════════════
+var authState = {
+  token:       localStorage.getItem('visions_token') || null,
+  employerName:localStorage.getItem('visions_name')  || 'Employer',
+  email:       localStorage.getItem('visions_email') || '',
+  role:        localStorage.getItem('visions_role')  || 'employer',
+};
+
+function isLoggedIn() { return !!authState.token; }
+
+function saveAuth(token, name, email, role) {
+  authState.token        = token;
+  authState.employerName = name;
+  authState.email        = email;
+  localStorage.setItem('visions_token', token);
+  localStorage.setItem('visions_name',  name);
+  localStorage.setItem('visions_email', email);
+}
+
+function clearAuth() {
+  authState.token = null;
+  authState.employerName = 'Employer';
+  authState.email = '';
+  localStorage.removeItem('visions_token');
+  localStorage.removeItem('visions_name');
+  localStorage.removeItem('visions_email');
+  authState.role  = 'employer';
+  localStorage.removeItem('visions_role');
+}
+
+// ── Show correct screen on load ───────────────────────────────────
+function initApp() {
+  if (isLoggedIn()) {
+    showAppShell();
+  } else {
+    showAuthScreen();
+  }
+}
+
+function showAppShell() {
+  // Check if new user needs onboarding
+  if (checkOnboardingStatus()) {
+    showOnboarding();
+    return;
+  }
+  document.getElementById('auth-screen').style.display       = 'none';
+  document.getElementById('onboarding-screen').style.display = 'none';
+  document.getElementById('screen-main').style.display       = 'block';
+  document.getElementById('app-shell').style.display         = '';
+  // Update name display in header
+  // Update welcome title and dashboard stats
+  // Update topbar period
+  var now = new Date();
+  var topbarPeriod = document.getElementById('topbar-period');
+  if (topbarPeriod) topbarPeriod.textContent = now.toLocaleString('en-GB',{month:'long'}) + ' ' + now.getFullYear();
+  var welcomeEl = document.getElementById('dash-welcome');
+  if (welcomeEl) welcomeEl.textContent = 'Welcome back, ' + authState.employerName;
+  var nameEl = document.getElementById('um-name');
+  if (nameEl) nameEl.textContent = authState.employerName;
+  var emailEl = document.getElementById('um-email');
+  if (emailEl) emailEl.textContent = authState.email;
+  var profileEmailEl = document.getElementById('profile-email-display');
+  if (profileEmailEl) profileEmailEl.textContent = authState.email;
+  // Update avatar initials
+  var initials = authState.employerName.split(' ').map(function(w){ return w[0]||''; }).slice(0,2).join('').toUpperCase() || 'EM';
+  var avatarBtn = document.getElementById('avatar-btn');
+  if (avatarBtn) avatarBtn.textContent = initials;
+  var umAvatar = document.getElementById('um-avatar');
+  if (umAvatar) umAvatar.textContent = initials;
+  renderNotifications();
+  renderEmployees();
+  updateNotifBadge();
+  initSettingsPage();
+  updateDashboardStats();
+}
+
+function showAuthScreen() {
+  document.getElementById('auth-screen').style.display  = '';
+  document.getElementById('app-shell').style.display    = 'none';
+}
+
+// ── Tab switching ─────────────────────────────────────────────────
+function switchAuthTab(tab) {
+  document.getElementById('auth-login-form').style.display    = 'none';
+  document.getElementById('auth-register-form').style.display = 'none';
+  document.getElementById('auth-reset-form').style.display    = 'none';
+  document.getElementById('tab-login').classList.remove('active');
+  document.getElementById('tab-register').classList.remove('active');
+
+  if (tab === 'login') {
+    document.getElementById('auth-login-form').style.display = '';
+    document.getElementById('tab-login').classList.add('active');
+  } else if (tab === 'register') {
+    document.getElementById('auth-register-form').style.display = '';
+    document.getElementById('tab-register').classList.add('active');
+  } else if (tab === 'reset') {
+    document.getElementById('auth-reset-form').style.display = '';
+  }
+}
+
+// ── Login ─────────────────────────────────────────────────────────
+function doLogin() {
+  var email    = document.getElementById('login-email').value.trim();
+  var password = document.getElementById('login-password').value;
+  var errEl    = document.getElementById('login-error');
+  var btn      = document.getElementById('login-btn');
+
+  errEl.style.display = 'none';
+
+  if (!email || !password) {
+    errEl.textContent   = 'Please enter your email and password.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled    = true;
+  btn.textContent = 'Signing in...';
+
+  // Call the real API
+  var formData = new URLSearchParams();
+  formData.append('username', email);
+  formData.append('password', password);
+
+  fetch('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: formData.toString()
+  })
+  .then(function(res) { return res.json().then(function(d){ return {ok:res.ok, data:d}; }); })
+  .then(function(r) {
+    if (r.ok && r.data.access_token) {
+      var tp = r.data.access_token.split('.');
+      var pl = tp.length > 1 ? JSON.parse(atob(tp[1])) : {};
+      saveAuth(r.data.access_token, email.split('@')[0], email, pl.role || 'employer');
+      showAppShell();
+    } else {
+      errEl.textContent   = r.data.detail || 'Incorrect email or password. Please try again.';
+      errEl.style.display = 'block';
+      btn.disabled        = false;
+      btn.textContent     = 'Sign in to your account';
+    }
+  })
+  .catch(function() {
+    errEl.textContent   = 'Could not connect to the server. Please check your connection and try again.';
+    errEl.style.display = 'block';
+    btn.disabled        = false;
+    btn.textContent     = 'Sign in to your account';
+  });
+}
+
+// ── Register ──────────────────────────────────────────────────────
+function doRegister() {
+  var name      = document.getElementById('reg-name').value.trim();
+  var email     = document.getElementById('reg-email').value.trim();
+  var password  = document.getElementById('reg-password').value;
+  var password2 = document.getElementById('reg-password2').value;
+  var errEl     = document.getElementById('register-error');
+  var sucEl     = document.getElementById('register-success');
+  var btn       = document.getElementById('register-btn');
+
+  errEl.style.display = 'none';
+  sucEl.style.display = 'none';
+
+  if (!name || !email || !password) {
+    errEl.textContent   = 'Please fill in all fields.';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (password !== password2) {
+    errEl.textContent   = 'Passwords do not match. Please check and try again.';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (password.length < 8) {
+    errEl.textContent   = 'Password must be at least 8 characters long.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled    = true;
+  btn.textContent = 'Creating account...';
+
+  // Get CSRF token first
+  fetch('/api/csrf-token')
+  .then(function(r){ return r.json(); })
+  .then(function(csrf) {
+    return fetch('/api/auth/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': csrf.csrf_token
+      },
+      body: JSON.stringify({ email: email, password: password, full_name: name })
+    });
+  })
+  .then(function(res) { return res.json().then(function(d){ return {ok:res.ok, data:d}; }); })
+  .then(function(r) {
+    if (r.ok) {
+      sucEl.textContent   = 'Account created successfully. You can now sign in.';
+      sucEl.style.display = 'block';
+      btn.disabled        = false;
+      btn.textContent     = 'Create my account';
+      // Auto-switch to login after 2 seconds
+      setTimeout(function() { switchAuthTab('login'); }, 2000);
+    } else {
+      errEl.textContent   = r.data.detail || 'Could not create account. Please try again.';
+      errEl.style.display = 'block';
+      btn.disabled        = false;
+      btn.textContent     = 'Create my account';
+    }
+  })
+  .catch(function() {
+    errEl.textContent   = 'Could not connect to the server. Please try again.';
+    errEl.style.display = 'block';
+    btn.disabled        = false;
+    btn.textContent     = 'Create my account';
+  });
+}
+
+// ── Password reset request ────────────────────────────────────────
+function doResetRequest() {
+  var email = document.getElementById('reset-email').value.trim();
+  var errEl = document.getElementById('reset-error');
+  var sucEl = document.getElementById('reset-success');
+  var btn   = document.getElementById('reset-btn');
+
+  errEl.style.display = 'none';
+  sucEl.style.display = 'none';
+
+  if (!email) {
+    errEl.textContent   = 'Please enter your email address.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled    = true;
+  btn.textContent = 'Sending...';
+
+  fetch('/api/csrf-token')
+  .then(function(r){ return r.json(); })
+  .then(function(csrf) {
+    return fetch('/api/auth/password-reset/request', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': csrf.csrf_token
+      },
+      body: JSON.stringify({ email: email })
+    });
+  })
+  .then(function(res) { return res.json().then(function(d){ return {ok:res.ok, data:d}; }); })
+  .then(function(r) {
+    sucEl.textContent   = 'If that email is registered, you will receive a reset link within a few minutes.';
+    sucEl.style.display = 'block';
+    btn.disabled        = false;
+    btn.textContent     = 'Send reset link';
+  })
+  .catch(function() {
+    errEl.textContent   = 'Could not send reset email. Please try again.';
+    errEl.style.display = 'block';
+    btn.disabled        = false;
+    btn.textContent     = 'Send reset link';
+  });
+}
+
+// ── Sign out ──────────────────────────────────────────────────────
+function doSignOut() {
+  closeUserMenu();
+  clearAuth();
+  showAuthScreen();
+  switchAuthTab('login');
+}
+
+// ── Enter key on login form ───────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('login-password').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLogin();
+  });
+  document.getElementById('login-email').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLogin();
+  });
+  document.getElementById('reg-password2').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doRegister();
+  });
+});
+
+// ════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════
+const state = {
+  currentPage: 'dashboard',
+  editingEmpId: null,
+  terminatingEmpId: null,
+  removingEmpId: null,
+  rssbEnabled: false,
+  salaryInputType: 'net',
+  monthlyResponse: null,
+  notifOpen: false,
+  ishemaPermission: 'operator_only',
+
+  employees: [],
+  notifications: [],
+  lastPayrollResults: [],
+  employerProfile: {},
+};
+
+let nextEmpId = 1;
+
+// ════════════════════════════════════════════════
+// SETTINGS
+// ════════════════════════════════════════════════
+const settings = {
+  reviewDays:  [1],
+  deadlineDays:[1, 7],
+};
+
+function renderDayPills(containerId, selectedDays, max) {
+  var el = document.getElementById(containerId);
+  if (!el) return;
+  var html = '';
+  for (var d = 1; d <= max; d++) {
+    var sel = selectedDays.indexOf(d) >= 0 ? 'selected' : '';
+    html += '<div class="day-pill ' + sel + '" onclick="toggleDay(\'' + containerId + '\',' + d + ')">' + d + '</div>';
+  }
+  el.innerHTML = html;
+}
+
+function toggleDay(containerId, day) {
+  var arr = containerId === 'review-day-pills' ? settings.reviewDays : settings.deadlineDays;
+  var idx = arr.indexOf(day);
+  if (idx === -1) { arr.push(day); }
+  else if (arr.length > 1) { arr.splice(idx, 1); }
+  var max = containerId === 'review-day-pills' ? 28 : 14;
+  renderDayPills(containerId, arr, max);
+}
+
+function saveReminderSettings() {
+  var list = settings.reviewDays.slice().sort(function(a,b){return a-b;}).map(function(d){
+    return d===1?'1st':d===2?'2nd':d===3?'3rd':d+'th';
+  }).join(', ');
+  showBanner('success','Reminder schedule saved','Monthly review reminders set for the '+list+' of each month.','settings');
+}
+
+function toggleSetting(toggle) {
+  toggle.classList.toggle('on');
+}
+
+function initSettingsPage() {
+  renderDayPills('review-day-pills', settings.reviewDays, 28);
+  renderDayPills('deadline-day-pills', settings.deadlineDays, 14);
+}
+
+// ════════════════════════════════════════════════
+// PAYROLL ENGINE
+// ════════════════════════════════════════════════
+function calcPAYE(gross) {
+  if (gross <= 60000)  return 0;
+  if (gross <= 100000) return (gross - 60000) * 0.10;
+  if (gross <= 200000) return 4000 + (gross - 100000) * 0.20;
+  return 24000 + (gross - 200000) * 0.30;
+}
+
+function computeGross(net, transport, benefits, terminal, useRSSB) {
+  var lo = net, hi = net * 3;
+  for (var i = 0; i < 100; i++) {
+    var mid = Math.round((lo + hi) / 2);
+    var tg  = mid + transport + benefits;
+    var pe  = useRSSB ? Math.round(tg * 0.06) : 0;
+    var mb  = Math.max(0, tg - terminal);
+    var me  = Math.round(mb * 0.003);
+    var py  = Math.round(calcPAYE(tg));
+    var nc  = tg - pe - me - py;
+    var cb  = Math.round(nc * 0.005);
+    var np  = nc - cb;
+    if (Math.abs(np - net) <= 1) return mid;
+    if (np < net) lo = mid; else hi = mid;
+  }
+  return Math.round((lo + hi) / 2);
+}
+
+function fullCalc(gross, transport, benefits, terminal, useRSSB) {
+  var tg = gross + transport + benefits;
+  var pe = useRSSB ? Math.round(tg * 0.06) : 0;
+  var mb = Math.max(0, tg - terminal);
+  var me = Math.round(mb * 0.003);
+  var py = Math.round(calcPAYE(tg));
+  var nc = tg - pe - me - py;
+  var cb = Math.round(nc * 0.005);
+  var np = nc - cb;
+  var pr = useRSSB ? Math.round((tg - transport) * 0.08) : 0;
+  var mr = Math.round(mb * 0.003);
+  return { tg:tg, pe:pe, me:me, py:py, cb:cb, np:np, pr:pr, mr:mr };
+}
+
+function rwf(n) { return Math.round(n).toLocaleString('en-RW') + ' RWF'; }
+
+function avatarColor(id) { return 'c' + (id % 6); }
+
+// ════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════
+function showPage(page) {
+  document.querySelectorAll('[id^="page-"]').forEach(function(el){ el.classList.add('hidden'); });
+  document.querySelectorAll('.topnav-item').forEach(function(el){ el.classList.remove('active'); });
+  var pageEl = document.getElementById('page-' + page);
+  if (pageEl) {
+    pageEl.classList.remove('hidden');
+    pageEl.classList.remove('page-enter');
+    void pageEl.offsetWidth;
+    pageEl.classList.add('page-enter');
+  }
+  var navBtn = document.getElementById('nav-' + page);
+  if (navBtn) navBtn.classList.add('active');
+  state.currentPage = page;
+  if (page === 'employees')   renderEmployees();
+  if (page === 'declaration') { renderDeclarationPage(); loadClientPipelineStatus(); }
+  if (page === 'profile') renderProfilePage();
+  if (page === 'profile')     renderProfilePage();
+  if (page === 'settings')    initSettingsPage();
+  if (page === 'analytics')   { renderAnalytics(); }
+  if (page === 'payroll')     renderPayrollInputs();
+  closeNotifPanel();
+}
+
+// ════════════════════════════════════════════════
+// NOTIFICATIONS
+// ════════════════════════════════════════════════
+function renderNotifications() {
+  var body  = document.getElementById('notif-body');
+  if (!body) return;
+  body.innerHTML = state.notifications.map(function(n) {
+    return '<div class="notif-item ' + (n.read?'':'unread') + '" onclick="readNotif(' + n.id + ')">' +
+      '<div class="notif-dot-wrap"><div class="notif-dot-icon ' + n.type + '">' + n.icon + '</div></div>' +
+      '<div class="notif-content"><div class="notif-title">' + n.title + '</div>' +
+      '<div class="notif-msg">' + n.msg + '</div>' +
+      '<div class="notif-time">' + n.time + '</div></div>' +
+      (n.read ? '' : '<div class="notif-unread-dot"></div>') +
+      '</div>';
+  }).join('');
+  updateNotifBadge();
+}
+
+function updateNotifBadge() {
+  var unread = state.notifications.filter(function(n){ return !n.read; }).length;
+  var bell   = document.getElementById('notif-bell-btn');
+  if (!bell) return;
+  var old = bell.querySelector('.notif-count');
+  if (old) old.remove();
+  var dot = document.getElementById('notif-dot');
+  if (dot) dot.style.display = 'none';
+  if (unread > 0) {
+    var badge = document.createElement('div');
+    badge.className = 'notif-count';
+    badge.textContent = unread > 9 ? '9+' : unread;
+    bell.appendChild(badge);
+  }
+}
+
+function toggleNotifPanel() {
+  var panel = document.getElementById('notif-panel');
+  state.notifOpen = !state.notifOpen;
+  panel.classList.toggle('open', state.notifOpen);
+  if (state.notifOpen) renderNotifications();
+}
+
+function closeNotifPanel() {
+  var panel = document.getElementById('notif-panel');
+  if (panel) panel.classList.remove('open');
+  state.notifOpen = false;
+}
+
+function readNotif(id) {
+  var n = state.notifications.find(function(x){ return x.id === id; });
+  if (n) n.read = true;
+  renderNotifications();
+}
+
+function markAllRead() {
+  state.notifications.forEach(function(n){ n.read = true; });
+  renderNotifications();
+  updateNotifBadge();
+}
+
+document.addEventListener('click', function(e) {
+  var panel = document.getElementById('notif-panel');
+  var bell  = document.getElementById('notif-bell-btn');
+  if (state.notifOpen && panel && bell && !panel.contains(e.target) && !bell.contains(e.target)) {
+    closeNotifPanel();
+  }
+});
+
+// ════════════════════════════════════════════════
+// MONTHLY REVIEW MODAL
+// ════════════════════════════════════════════════
+function openMonthlyModal() { openModal('monthly-modal-overlay'); }
+
+function dismissBanner() {
+  var b = document.getElementById('monthly-banner');
+  if (b) b.style.display = 'none';
+}
+
+function hidePendingBanner() {
+  var b = document.getElementById('profile-pending-banner');
+  if (b) b.style.display = 'none';
+}
+
+function selectMonthlyResponse(el, val) {
+  document.querySelectorAll('#monthly-modal .choice-item').forEach(function(i){ i.classList.remove('selected'); });
+  el.classList.add('selected');
+  state.monthlyResponse = val;
+  document.getElementById('monthly-submit-btn').disabled = false;
+}
+
+function submitMonthlyResponse() {
+  var response = state.monthlyResponse;
+  var now = new Date();
+  var month = now.toLocaleString('en-GB',{month:'long'});
+  var year  = now.getFullYear();
+  closeModal('monthly-modal-overlay');
+  dismissBanner();
+  hidePendingBanner();
+  if (response === 'no') {
+    state.notifications.unshift({ id:Date.now(), type:'success', icon:'✓', title:month+' '+year+' confirmed — no changes', msg:'Your information for '+month+' '+year+' has been confirmed. You are ready to run payroll.', time:'Just now', read:false });
+    showBanner('success','Confirmed!','Your information for '+month+' '+year+' has been confirmed. No changes recorded.', 'dashboard');
+  } else {
+    showPage('profile');
+    showBanner('warn','Changes reported','Please update your profile and employee information, then confirm.', 'profile');
+  }
+  state.monthlyResponse = null;
+  document.getElementById('monthly-submit-btn').disabled = true;
+  document.querySelectorAll('#monthly-modal .choice-item').forEach(function(i){ i.classList.remove('selected'); });
+  // AUTO-TRIGGER Stage 1: notify backend that payroll review is confirmed
+  apiCall('POST', '/api/employer/declaration/confirm-review', {})
+    .then(function() { updateDashboardStats(); })
+    .catch(function() {}); // silent fail - admin can manually update
+}
+
+// ════════════════════════════════════════════════
+// BANNER
+// ════════════════════════════════════════════════
+function showBanner(type, title, body, targetPage) {
+  var existing = document.getElementById('temp-banner');
+  if (existing) existing.remove();
+  var banner = document.createElement('div');
+  banner.id = 'temp-banner';
+  banner.className = 'banner ' + type;
+  banner.style.marginBottom = '16px';
+  banner.innerHTML = '<div><div class="banner-title">' + title + '</div><div class="banner-body">' + body + '</div></div>';
+  var pageId = targetPage || state.currentPage;
+  var pageEl = document.getElementById('page-' + pageId);
+  if (pageEl) {
+    pageEl.insertBefore(banner, pageEl.firstChild);
+  } else {
+    banner.style.cssText = 'position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:2000;width:420px;box-shadow:0 4px 20px rgba(0,99,51,.15);margin-bottom:0';
+    document.body.appendChild(banner);
+  }
+  setTimeout(function(){ if (banner.parentNode) banner.remove(); }, 5000);
+}
+
+// ════════════════════════════════════════════════
+// EMPLOYEES
+// ════════════════════════════════════════════════
+function renderEmployees() {
+  // Update active count label
+  var active = state.employees.filter(function(e){ return e.status==='active'; }).length;
+  var labelEl = document.getElementById('emp-active-label');
+  if (labelEl) labelEl.textContent = 'Active (' + active + ')';
+  var active     = state.employees.filter(function(e){ return e.status === 'active'; });
+  var terminated = state.employees.filter(function(e){ return e.status !== 'active'; });
+
+  var countEl = document.getElementById('dash-active-count');
+  if (countEl) countEl.textContent = active.length;
+
+  var empGrid    = document.getElementById('employee-grid-active');
+  var emptyState = document.getElementById('employees-empty-state');
+  if (active.length === 0) {
+    if (empGrid)    empGrid.innerHTML = '';
+    if (emptyState) emptyState.classList.remove('hidden');
+  } else {
+    if (empGrid)    empGrid.innerHTML = active.map(function(e){ return empCardHTML(e); }).join('');
+    if (emptyState) emptyState.classList.add('hidden');
+  }
+
+  var termSection = document.getElementById('terminated-employees-section');
+  if (termSection) {
+    if (terminated.length === 0) {
+      termSection.style.display = 'none';
+    } else {
+      termSection.style.display = 'block';
+      var termGrid = document.getElementById('employee-grid-terminated');
+      if (termGrid) termGrid.innerHTML = terminated.map(function(e){ return empCardHTML(e); }).join('');
+    }
+  }
+
+  var label = document.getElementById('active-section-label');
+  if (label) label.textContent = 'Active (' + active.length + ')';
+}
+
+function empCardHTML(emp) {
+  var initials   = (emp.familyName[0]||'') + (emp.otherName[0]||'');
+  var isTerminated = emp.status === 'terminated';
+  var isFuture     = emp.terminationDate && new Date(emp.terminationDate) > new Date();
+  var colorClass   = isTerminated ? '' : avatarColor(emp.id);
+
+  var statusTag = isTerminated
+    ? '<span class="tag tag-terminated">Terminated ' + formatDate(emp.terminationDate) + '</span>'
+    : (isFuture
+      ? '<span class="tag tag-terminating">Terminating ' + formatDate(emp.terminationDate) + '</span>'
+      : '<span class="tag tag-active">Active</span>');
+
+  var terminationTimeline = (isTerminated || isFuture) ? (
+    '<div class="term-timeline">' +
+    '<div class="term-timeline-label">Termination details</div>' +
+    '<div class="term-timeline-row"><span class="term-date">' + formatDate(emp.terminationDate) + '</span><span class="term-desc">Last working day · ' + reasonLabel(emp.terminationReason) + '</span></div>' +
+    (emp.terminalBenefits > 0 ? '<div class="term-timeline-row"><span class="term-date">' + rwf(emp.terminalBenefits) + '</span><span class="term-desc">Terminal benefits on last payroll</span></div>' : '') +
+    '</div>'
+  ) : '';
+
+  var actions = isTerminated
+    ? '<button class="btn btn-ghost btn-sm text-muted" onclick="openReinstateModal(' + emp.id + ')">Reinstate</button>'
+    : (emp.terminationDate
+      ? '<button class="btn btn-outline btn-sm" onclick="openEditEmployee(' + emp.id + ')">Edit</button>' +
+        '<button class="btn-danger-ghost btn-sm" onclick="openCancelTermModal(' + emp.id + ')">Cancel termination</button>'
+      : '<button class="btn btn-outline btn-sm" onclick="openEditEmployee(' + emp.id + ')">Edit</button>' +
+        '<button class="btn-danger-ghost btn-sm" onclick="openTerminateEmployee(' + emp.id + ')">Terminate</button>');
+
+  return '<div class="emp-card ' + (isTerminated?'terminated':'') + ' ' + (isFuture?'terminating':'') + '" id="emp-card-' + emp.id + '">' +
+    '<div class="emp-avatar ' + (isTerminated?'terminated':'active') + ' ' + colorClass + '">' + initials + '</div>' +
+    '<div class="emp-info">' +
+    '<div class="emp-name ' + (isTerminated?'terminated':'') + '">' + emp.familyName + ' ' + emp.otherName + '</div>' +
+    '<div class="emp-meta">NID: ' + emp.nid + ' · Started: ' + formatDate(emp.startDate) + '</div>' +
+    '<div class="emp-tags">' + statusTag +
+    '<span class="tag ' + (emp.hasRSSB?'tag-rssb':'tag-norssb') + '">' + (emp.hasRSSB?'RSSB: '+emp.rssb:'No RSSB') + '</span>' +
+    '<span class="emp-salary text-mono">' + rwf(emp.salary) + ' net</span>' +
+    '</div>' + terminationTimeline + '</div>' +
+    '<div class="emp-actions">' + actions + '</div></div>';
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '—';
+  return new Date(dateStr).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+}
+
+function reasonLabel(reason) {
+  var labels = { end_of_contract:'End of contract', resignation:'Resignation', dismissal:'Dismissal', redundancy:'Redundancy', retirement:'Retirement', other:'Other' };
+  return labels[reason] || reason || '—';
+}
+
+// ════════════════════════════════════════════════
+// ADD / EDIT EMPLOYEE MODAL
+// ════════════════════════════════════════════════
+function resetEmpModal() {
+  ['emp-family-name','emp-other-name','emp-nid','emp-rssb','emp-notes'].forEach(function(id){
+    var el = document.getElementById(id); if (el) el.value = '';
+  });
+  var s = document.getElementById('emp-salary');     if(s) s.value = '';
+  var t = document.getElementById('emp-transport');  if(t) t.value = '0';
+  var b = document.getElementById('emp-benefits');   if(b) b.value = '0';
+  var dt= document.getElementById('emp-doc-type');   if(dt) dt.value = 'national_id';
+  var sd= document.getElementById('emp-start-date'); if(sd) sd.value = new Date().toISOString().split('T')[0];
+  var er= document.getElementById('emp-form-error'); if(er) er.classList.add('hidden');
+  var gp= document.getElementById('emp-gross-preview'); if(gp) { gp.textContent=''; gp.style.display='none'; }
+  state.rssbEnabled = false;
+  var tog = document.getElementById('rssb-toggle'); if(tog) tog.classList.remove('on');
+  var rf  = document.getElementById('rssb-field');  if(rf)  rf.classList.add('hidden');
+  state.salaryInputType = 'net';
+  document.querySelectorAll('#salary-input-type-group .choice-item').forEach(function(i){ i.classList.remove('selected'); });
+  var netOpt = document.querySelector('#salary-input-type-group .choice-item[data-val="net"]');
+  if (netOpt) netOpt.classList.add('selected');
+  var sl = document.getElementById('salary-label');
+  if (sl) sl.innerHTML = 'Net salary (RWF) <span class="req">*</span>';
+  var ul = document.getElementById('emp-upload-label'); if(ul) ul.textContent = 'Click to upload ID document';
+  var uz = document.getElementById('emp-upload-zone');  if(uz) uz.style.background = '';
+}
+
+function openAddEmployee() {
+  state.editingEmpId = null;
+  var tag = document.getElementById('emp-modal-tag'); if(tag) tag.textContent = 'Add employee';
+  var ttl = document.getElementById('emp-modal-title'); if(ttl) ttl.textContent = 'New household employee';
+  var btn = document.getElementById('emp-save-btn'); if(btn) btn.textContent = 'Save employee';
+  resetEmpModal();
+  openModal('emp-modal-overlay');
+}
+
+function openEditEmployee(id) {
+  var emp = state.employees.find(function(e){ return e.id === id; });
+  if (!emp) return;
+  state.editingEmpId = id;
+  var tag = document.getElementById('emp-modal-tag'); if(tag) tag.textContent = 'Edit employee';
+  var ttl = document.getElementById('emp-modal-title'); if(ttl) ttl.textContent = emp.familyName + ' ' + emp.otherName;
+  var btn = document.getElementById('emp-save-btn'); if(btn) btn.textContent = 'Save changes';
+  resetEmpModal();
+  var fn = document.getElementById('emp-family-name'); if(fn) fn.value = emp.familyName;
+  var on = document.getElementById('emp-other-name');  if(on) on.value = emp.otherName;
+  var ni = document.getElementById('emp-nid');         if(ni) ni.value = emp.nid;
+  var dt = document.getElementById('emp-doc-type');    if(dt) dt.value = emp.docType;
+  var sa = document.getElementById('emp-salary');      if(sa) sa.value = emp.salary;
+  var tr = document.getElementById('emp-transport');   if(tr) tr.value = emp.transport;
+  var be = document.getElementById('emp-benefits');    if(be) be.value = emp.benefits;
+  var sd = document.getElementById('emp-start-date');  if(sd) sd.value = emp.startDate;
+  var no = document.getElementById('emp-notes');       if(no) no.value = emp.notes || '';
+  if (emp.hasRSSB) {
+    state.rssbEnabled = true;
+    var tog = document.getElementById('rssb-toggle'); if(tog) tog.classList.add('on');
+    var rf  = document.getElementById('rssb-field');  if(rf)  rf.classList.remove('hidden');
+    var rn  = document.getElementById('emp-rssb');    if(rn)  rn.value = emp.rssb;
+  }
+  state.salaryInputType = emp.inputType || 'net';
+  document.querySelectorAll('#salary-input-type-group .choice-item').forEach(function(i){ i.classList.remove('selected'); });
+  var opt = document.querySelector('#salary-input-type-group .choice-item[data-val="' + state.salaryInputType + '"]');
+  if (opt) opt.classList.add('selected');
+  var sl = document.getElementById('salary-label');
+  if (sl) sl.innerHTML = (state.salaryInputType==='net'?'Net':'Gross') + ' salary (RWF) <span class="req">*</span>';
+  var ul = document.getElementById('emp-upload-label'); if(ul) ul.textContent = '✓ Document uploaded — click to replace';
+  var uz = document.getElementById('emp-upload-zone');  if(uz) uz.style.background = 'var(--success-lt)';
+  openModal('emp-modal-overlay');
+}
+
+function toggleRSSB() {
+  state.rssbEnabled = !state.rssbEnabled;
+  var tog = document.getElementById('rssb-toggle'); if(tog) tog.classList.toggle('on', state.rssbEnabled);
+  var rf  = document.getElementById('rssb-field');  if(rf)  rf.classList.toggle('hidden', !state.rssbEnabled);
+}
+
+function selectSalaryType(el, type) {
+  state.salaryInputType = type;
+  document.querySelectorAll('#salary-input-type-group .choice-item').forEach(function(i){ i.classList.remove('selected'); });
+  el.classList.add('selected');
+  var sl = document.getElementById('salary-label');
+  if (sl) sl.innerHTML = (type==='net'?'Net':'Gross') + ' salary (RWF) <span class="req">*</span>';
+  updateGrossPreview();
+}
+
+function simulateEmpUpload() {
+  var ul = document.getElementById('emp-upload-label'); if(ul) ul.textContent = '✓ Document uploaded successfully';
+  var uz = document.getElementById('emp-upload-zone');  if(uz) uz.style.background = 'var(--success-lt)';
+}
+
+function updateGrossPreview() {
+  var salInput  = document.getElementById('emp-salary');
+  var previewEl = document.getElementById('emp-gross-preview');
+  if (!salInput || !previewEl) return;
+  var val = parseFloat(salInput.value) || 0;
+  if (val <= 0) { previewEl.textContent = ''; previewEl.style.display = 'none'; return; }
+  if (state.salaryInputType === 'net') {
+    var gross = computeGross(val, 0, 0, 0, true);
+    previewEl.textContent = '≈ ' + gross.toLocaleString('en-RW') + ' RWF gross';
+  } else {
+    var r = fullCalc(val, 0, 0, 0, true);
+    previewEl.textContent = '≈ ' + r.np.toLocaleString('en-RW') + ' RWF net';
+  }
+  previewEl.style.display = 'inline-block';
+}
+
+function validateEmpForm() {
+  var family = document.getElementById('emp-family-name').value.trim();
+  var other  = document.getElementById('emp-other-name').value.trim();
+  var nid    = document.getElementById('emp-nid').value.trim();
+  var salary = parseFloat(document.getElementById('emp-salary').value) || 0;
+  if (!family || !other) { showEmpError('Full name is required (family name and other name).'); return false; }
+  if (!nid)               { showEmpError('NID or passport number is required.'); return false; }
+  if (salary <= 0)        { showEmpError('Salary must be greater than 0 RWF.'); return false; }
+  if (state.rssbEnabled && !document.getElementById('emp-rssb').value.trim()) {
+    showEmpError('RSSB number is required when RSSB is enabled.'); return false;
+  }
+  var er = document.getElementById('emp-form-error'); if(er) er.classList.add('hidden');
+  return true;
+}
+
+function showEmpError(msg) {
+  var el = document.getElementById('emp-form-error');
+  if (el) { el.textContent = msg; el.classList.remove('hidden'); }
+}
+
+function saveEmployee() {
+  if (!validateEmpForm()) return;
+  var btn = document.getElementById('emp-save-btn');
+  btn.innerHTML = '<div class="spinner"></div> Saving...';
+  btn.disabled = true;
+  setTimeout(function() {
+    var empData = {
+      familyName: document.getElementById('emp-family-name').value.trim().toUpperCase(),
+      otherName:  document.getElementById('emp-other-name').value.trim(),
+      nid:        document.getElementById('emp-nid').value.trim(),
+      docType:    document.getElementById('emp-doc-type').value,
+      hasRSSB:    state.rssbEnabled,
+      rssb:       document.getElementById('emp-rssb').value.trim(),
+      salary:     parseFloat(document.getElementById('emp-salary').value) || 0,
+      transport:  parseFloat(document.getElementById('emp-transport').value) || 0,
+      benefits:   parseFloat(document.getElementById('emp-benefits').value) || 0,
+      inputType:  state.salaryInputType,
+      startDate:  document.getElementById('emp-start-date').value,
+      notes:      document.getElementById('emp-notes').value.trim(),
+    };
+    if (state.editingEmpId) {
+      var idx = state.employees.findIndex(function(e){ return e.id === state.editingEmpId; });
+      if (idx !== -1) state.employees[idx] = Object.assign({}, state.employees[idx], empData);
+    } else {
+      empData.id = nextEmpId++;
+      empData.status = 'active';
+      empData.terminationDate = null;
+      empData.terminalBenefits = 0;
+      empData.terminationReason = null;
+      state.employees.push(empData);
+    }
+    flashModalSuccess('emp-modal');
+    setTimeout(function(){
+      closeModal('emp-modal-overlay');
+      renderEmployees();
+    }, 350);
+    var action = state.editingEmpId ? 'updated' : 'added';
+    btn.textContent = state.editingEmpId ? 'Save changes' : 'Save employee';
+    btn.disabled = false;
+    showBanner('success', 'Employee ' + action, empData.familyName + ' ' + empData.otherName + ' has been ' + action + ' successfully.', 'employees');
+  }, 600);
+}
+
+// ════════════════════════════════════════════════
+// TERMINATION
+// ════════════════════════════════════════════════
+function openTerminateEmployee(id) {
+  var emp = state.employees.find(function(e){ return e.id === id; });
+  if (!emp) return;
+  state.terminatingEmpId = id;
+  var ttl = document.getElementById('term-modal-title');
+  if (ttl) ttl.textContent = 'Terminate: ' + emp.familyName + ' ' + emp.otherName;
+  var td = document.getElementById('term-date');     if(td) { td.value = ''; td.min = emp.startDate||''; var mx=new Date(); mx.setFullYear(mx.getFullYear()+1); td.max=mx.toISOString().split('T')[0]; }
+  var tb = document.getElementById('term-benefits'); if(tb) tb.value = '0';
+  var tr = document.getElementById('term-reason');   if(tr) tr.value = '';
+  var tn = document.getElementById('term-notes');    if(tn) tn.value = '';
+  ['tp-date','tp-gross','tp-net'].forEach(function(i){ var el=document.getElementById(i); if(el) el.textContent='—'; });
+  var tt = document.getElementById('tp-terminal'); if(tt) tt.textContent = '0 RWF';
+  openModal('term-modal-overlay');
+}
+
+function updateTermPreview() {
+  var termDate  = document.getElementById('term-date') ? document.getElementById('term-date').value : '';
+  var termBenef = parseFloat(document.getElementById('term-benefits') ? document.getElementById('term-benefits').value : 0) || 0;
+  var emp = state.employees.find(function(e){ return e.id === state.terminatingEmpId; });
+  if (!emp || !termDate) return;
+  var d = new Date(termDate);
+  var daysInMonth = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+  var daysWorked  = d.getDate();
+  var proRatedNet = Math.round(emp.salary * (daysWorked / daysInMonth));
+  var gross = computeGross(proRatedNet, emp.transport||0, emp.benefits||0, termBenef, emp.hasRSSB);
+  var r = fullCalc(gross + termBenef, emp.transport||0, emp.benefits||0, termBenef, emp.hasRSSB);
+  var el;
+  el = document.getElementById('tp-date');     if(el) el.textContent = formatDate(termDate);
+  el = document.getElementById('tp-gross');    if(el) el.textContent = rwf(gross);
+  el = document.getElementById('tp-terminal'); if(el) el.textContent = rwf(termBenef);
+  el = document.getElementById('tp-net');      if(el) el.textContent = rwf(r.np);
+}
+
+function confirmTermination() {
+  var termDate  = document.getElementById('term-date').value;
+  var termBenef = parseFloat(document.getElementById('term-benefits').value) || 0;
+  var reason    = document.getElementById('term-reason').value;
+  var notes     = document.getElementById('term-notes').value.trim();
+  if (!termDate) { alert('Please enter a termination date.'); return; }
+  var btn = document.getElementById('term-confirm-btn');
+  btn.innerHTML = '<div class="spinner"></div> Processing...';
+  btn.disabled = true;
+  setTimeout(function() {
+    var emp = state.employees.find(function(e){ return e.id === state.terminatingEmpId; });
+    if (emp) {
+      var termD = new Date(termDate);
+      emp.terminationDate   = termDate;
+      emp.terminalBenefits  = termBenef;
+      emp.terminationReason = reason;
+      emp.notes             = notes;
+      emp.status            = termD <= new Date() ? 'terminated' : 'active';
+      state.notifications.unshift({ id:Date.now(), type:'danger', icon:'📋', title:'Termination recorded: ' + emp.familyName + ' ' + emp.otherName, msg:'Effective ' + formatDate(termDate) + '. Terminal benefits: ' + rwf(termBenef), time:'Just now', read:false });
+    }
+    closeModal('term-modal-overlay');
+    renderEmployees();
+    btn.innerHTML = 'Confirm termination';
+    btn.disabled = false;
+    var isFuture = new Date(termDate) > new Date();
+    showBanner(isFuture?'warn':'danger', isFuture?'Termination scheduled':'Employee terminated', emp.familyName + ' ' + emp.otherName + (isFuture?' will be terminated on ':' terminated effective ') + formatDate(termDate) + '.', 'employees');
+  }, 700);
+}
+
+function openCancelTermModal(id) {
+  var emp = state.employees.find(function(e){ return e.id === id; });
+  if (!emp) return;
+  state.removingEmpId = id;
+  var rt = document.getElementById('remove-modal-title'); if(rt) rt.textContent = 'Cancel termination?';
+  var rm = document.getElementById('remove-modal-msg');   if(rm) rm.textContent = 'This will cancel the scheduled termination for ' + emp.familyName + ' ' + emp.otherName + ' and restore them to active status.';
+  var rb = document.getElementById('remove-modal-confirm-btn');
+  if (rb) { rb.textContent = 'Yes, cancel termination'; rb.onclick = function(){ doCancelTermination(id); }; }
+  openModal('remove-modal-overlay');
+}
+
+function doCancelTermination(id) {
+  closeModal('remove-modal-overlay');
+  var emp = state.employees.find(function(e){ return e.id === id; });
+  if (emp) {
+    emp.terminationDate = null; emp.terminalBenefits = 0;
+    emp.terminationReason = null; emp.status = 'active';
+    renderEmployees();
+    showBanner('success','Termination cancelled', emp.familyName + ' ' + emp.otherName + ' remains an active employee.', 'employees');
+  }
+}
+
+function openReinstateModal(id) {
+  var emp = state.employees.find(function(e){ return e.id === id; });
+  if (!emp) return;
+  state.removingEmpId = id;
+  var rt = document.getElementById('remove-modal-title'); if(rt) rt.textContent = 'Reinstate employee?';
+  var rm = document.getElementById('remove-modal-msg');   if(rm) rm.textContent = 'This will restore ' + emp.familyName + ' ' + emp.otherName + ' to active status. Any terminal benefits already paid must be handled manually.';
+  var rb = document.getElementById('remove-modal-confirm-btn');
+  if (rb) { rb.textContent = 'Yes, reinstate'; rb.onclick = function(){ doReinstate(id); }; }
+  openModal('remove-modal-overlay');
+}
+
+function doReinstate(id) {
+  closeModal('remove-modal-overlay');
+  var emp = state.employees.find(function(e){ return e.id === id; });
+  if (emp) {
+    emp.status = 'active'; emp.terminationDate = null;
+    emp.terminalBenefits = 0; emp.terminationReason = null;
+    renderEmployees();
+    showBanner('success','Employee reinstated', emp.familyName + ' ' + emp.otherName + ' has been reinstated.', 'employees');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  if (document.getElementById('term-date')) {
+    document.getElementById('term-date').addEventListener('change', updateTermPreview);
+  }
+});
+
+// ════════════════════════════════════════════════
+// PROFILE EDIT
+// ════════════════════════════════════════════════
+function openProfileEdit() { openModal('profile-modal-overlay'); }
+
+function saveProfile() {
+  var name = document.getElementById('prof-fullname').value.trim();
+  if (!name) {
+    var er = document.getElementById('prof-error'); if(er){ er.textContent='Full name is required.'; er.style.display='block'; }
+    return;
+  }
+  var er = document.getElementById('prof-error'); if(er) er.style.display='none';
+  var btn = document.getElementById('prof-save-btn');
+  btn.innerHTML = '<div class="spinner"></div> Saving...';
+  btn.disabled = true;
+  setTimeout(function() {
+    var nd = document.getElementById('profile-name-display'); if(nd) nd.textContent = name;
+    var pf = document.getElementById('pv-fullname');          if(pf) pf.textContent = name;
+    var scope = document.getElementById('prof-scope').value;
+    var ps = document.getElementById('pv-scope'); if(ps) ps.textContent = scope==='paye_rssb'?'PAYE + RSSB contributions':'PAYE only';
+    var phone = document.getElementById('prof-phone').value.trim();
+    var pp = document.getElementById('pv-phone'); if(pp && phone) pp.textContent = '+250 ' + phone;
+    var iphone = document.getElementById('prof-ishema-phone').value.trim();
+    var pip = document.getElementById('pv-ishema-phone'); if(pip) pip.textContent = iphone ? '+250 ' + iphone : '—';
+    var rssb = document.getElementById('prof-rssb').value.trim();
+    var pr = document.getElementById('pv-rssb'); if(pr && rssb) pr.textContent = rssb.slice(0,3) + '••••••';
+    closeModal('profile-modal-overlay');
+    btn.innerHTML = 'Save changes'; btn.disabled = false;
+    showBanner('success','Profile updated','Your employer profile has been saved successfully.','profile');
+  }, 600);
+}
+
+// ════════════════════════════════════════════════
+// PAYROLL PAGE
+// ════════════════════════════════════════════════
+function renderPayrollInputs() {
+  var container = document.getElementById('payroll-employee-inputs');
+  if (!container) return;
+  var active = state.employees.filter(function(e){ return e.status==='active'; });
+  if (!active.length) {
+    container.innerHTML = '<div style="text-align:center;padding:32px;color:var(--slate-lt);font-size:13px">No active employees. Add employees first.</div>';
+    return;
+  }
+  container.innerHTML = active.map(function(emp) {
+    var cc = avatarColor(emp.id);
+    var initials = (emp.familyName[0]||'') + (emp.otherName[0]||'');
+    return '<div style="background:var(--white);border:1px solid var(--ivory-3);border-radius:var(--radius-lg);padding:16px 20px;display:flex;align-items:center;gap:14px;margin-bottom:10px">' +
+      '<div class="emp-avatar active ' + cc + '" style="width:38px;height:38px;font-size:14px">' + initials + '</div>' +
+      '<div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--forest)">' + emp.familyName + ' ' + emp.otherName + '</div>' +
+      '<div style="font-size:12px;color:var(--slate-lt)">Net: <span style="font-family:var(--mono);font-weight:500;color:var(--forest)">' + emp.salary.toLocaleString('en-RW') + ' RWF</span></div></div>' +
+      '<div style="font-size:11px;background:var(--ivory-2);padding:3px 10px;border-radius:20px;color:var(--slate);font-weight:500">Ready</div></div>';
+  }).join('');
+}
+
+function payrollRow(label, val, deduct) {
+  return '<div style="display:flex;justify-content:space-between;padding:8px 18px;border-bottom:1px solid var(--ivory-2);font-size:13px">' +
+    '<span style="color:var(--slate)">' + label + '</span>' +
+    '<span style="font-family:var(--mono);font-weight:500;color:' + (deduct?'var(--danger)':'var(--forest)') + '">' + (deduct?'− ':'') + val.toLocaleString('en-RW') + ' RWF</span></div>';
+}
+function payrollRowDark(label, val) {
+  return '<div style="display:flex;justify-content:space-between;padding:8px 18px;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;background:var(--forest-2)">' +
+    '<span style="color:rgba(255,255,255,0.6)">' + label + '</span>' +
+    '<span style="font-family:var(--mono);color:rgba(255,255,255,0.85)">' + val.toLocaleString('en-RW') + ' RWF</span></div>';
+}
+
+function runPayrollCalculation() {
+  var btn = document.getElementById('calc-all-btn');
+  btn.innerHTML = '<div class="spinner"></div> Calculating...';
+  btn.disabled = true;
+  setTimeout(function() {
+    var useRSSB = true;
+    var totPAYE=0, totPension=0, totMaternity=0, totCBHI=0;
+    var active = state.employees.filter(function(e){ return e.status==='active'; });
+    var html = '';
+    active.forEach(function(emp) {
+      var gross = computeGross(emp.salary, emp.transport||0, emp.benefits||0, 0, useRSSB);
+      var r = fullCalc(gross, emp.transport||0, emp.benefits||0, 0, useRSSB);
+      totPAYE     += r.py;
+      totPension  += r.pe + r.pr;
+      totMaternity+= r.me + r.mr;
+      totCBHI     += r.cb;
+      var initials = (emp.familyName[0]||'') + (emp.otherName[0]||'');
+      var cc = avatarColor(emp.id);
+      html += '<div style="background:var(--white);border:1px solid var(--ivory-3);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:12px">' +
+        '<div style="padding:14px 18px;background:var(--ivory-2);display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--ivory-3)">' +
+        '<div class="emp-avatar active ' + cc + '" style="width:36px;height:36px;font-size:13px">' + initials + '</div>' +
+        '<div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--forest)">' + emp.familyName + ' ' + emp.otherName + '</div>' +
+        '<div style="font-size:12px;color:var(--slate-lt)">Net input: ' + emp.salary.toLocaleString('en-RW') + ' RWF</div></div>' +
+        '<div style="font-family:var(--mono);font-size:13px;color:var(--forest-3);font-weight:500">Net paid: ' + r.np.toLocaleString('en-RW') + ' RWF</div></div>' +
+        '<div>' +
+        payrollRow('Gross taxable', r.tg, false) +
+        payrollRow('Pension employee (6%)', r.pe, true) +
+        payrollRow('Maternity employee (0.3%)', r.me, true) +
+        payrollRow('PAYE', r.py, true) +
+        payrollRow('CBHI (0.5%)', r.cb, true) +
+        '<div style="display:flex;justify-content:space-between;padding:12px 18px;background:var(--forest)">' +
+        '<span style="color:rgba(255,255,255,0.7);font-size:13px">Net paid to employee</span>' +
+        '<span style="font-family:var(--mono);color:#89FB89;font-weight:600">' + r.np.toLocaleString('en-RW') + ' RWF</span></div>' +
+        '<div style="padding:8px 18px 4px;background:var(--forest-2);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,0.5)">Employer contributions</div>' +
+        payrollRowDark('Pension employer (8%)', r.pr) +
+        payrollRowDark('Maternity employer (0.3%)', r.mr) +
+        '</div></div>';
+    });
+    var rl = document.getElementById('payroll-results-list'); if(rl) rl.innerHTML = html;
+    var grand = totPAYE + totPension + totMaternity + totCBHI;
+    var ec = document.getElementById('calc-emp-count');    if(ec) ec.textContent = active.length;
+    var gt = document.getElementById('calc-grand-total');  if(gt) gt.textContent = grand.toLocaleString('en-RW') + ' RWF';
+    var pre = document.getElementById('payroll-precalc');  if(pre) pre.classList.add('hidden');
+    var post= document.getElementById('payroll-postcalc'); if(post) post.classList.remove('hidden');
+    btn.innerHTML = 'Recalculate';
+    btn.disabled = false;
+  }, 900);
+}
+
+function resetPayrollCalc() {
+  var pre = document.getElementById('payroll-precalc');  if(pre) pre.classList.remove('hidden');
+  var post= document.getElementById('payroll-postcalc'); if(post) post.classList.add('hidden');
+  renderPayrollInputs();
+}
+
+// ════════════════════════════════════════════════
+// DECLARATION
+// ════════════════════════════════════════════════
+// renderDeclarationPage defined below in profile_js section
+
+function confirmDeclaration() {
+  var now = new Date(); var month = now.toLocaleString('en-GB',{month:'long'}); var year = now.getFullYear();
+  showBanner('success','Declaration confirmed!', month + ' ' + year + ' payroll declaration recorded. RRA deadline: 15 ' + month + ' ' + year + '.','declaration');
+  var cb = document.querySelector('#page-declaration .btn-outline.btn-sm');
+  if (cb) cb.style.display = 'none';
+}
+
+function openIshemaAdmin() {
+  var panel = document.getElementById('ishema-admin-panel');
+  if (panel) panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+}
+
+function setIshemaPerm(perm) {
+  state.ishemaPermission = perm;
+  var opBtn = document.getElementById('op-btn-operator');
+  var clBtn = document.getElementById('op-btn-client');
+  if (perm === 'operator_only') {
+    if(opBtn){ opBtn.style.background='rgba(0,153,51,0.4)'; opBtn.style.borderColor='rgba(255,255,255,0.3)'; opBtn.style.color='white'; }
+    if(clBtn){ clBtn.style.background='transparent'; clBtn.style.borderColor='rgba(255,255,255,0.15)'; clBtn.style.color='rgba(255,255,255,0.6)'; }
+  } else {
+    if(clBtn){ clBtn.style.background='rgba(0,168,107,0.4)'; clBtn.style.borderColor='rgba(255,255,255,0.3)'; clBtn.style.color='white'; }
+    if(opBtn){ opBtn.style.background='transparent'; opBtn.style.borderColor='rgba(255,255,255,0.15)'; opBtn.style.color='rgba(255,255,255,0.6)'; }
+  }
+  renderDeclarationPage();
+  var label = perm==='operator_only'?'Operator only':'Client self-service';
+  showBanner('success','Ishema permission updated','Declaration access set to: '+label+'.', state.currentPage);
+}
+
+// ════════════════════════════════════════════════
+// MODAL HELPERS
+// ════════════════════════════════════════════════
+function openModal(overlayId) {
+  var el = document.getElementById(overlayId);
+  if (el) { el.classList.add('open'); document.body.style.overflow = 'hidden'; }
+}
+
+function closeModal(overlayId) {
+  var el = document.getElementById(overlayId);
+  if (el) { el.classList.remove('open'); document.body.style.overflow = ''; }
+}
+
+function flashModalSuccess(modalId) {
+  var modal = document.getElementById(modalId);
+  if (!modal) return;
+  modal.classList.add('save-success');
+  setTimeout(function(){ modal.classList.remove('save-success'); }, 600);
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    ['emp-modal-overlay','term-modal-overlay','profile-modal-overlay','monthly-modal-overlay','remove-modal-overlay'].forEach(function(id){
+      closeModal(id);
+    });
+    closeNotifPanel();
+  }
+});
+
+
+// ════════════════════════════════════════════════
+// ONBOARDING WIZARD
+// ════════════════════════════════════════════════
+
+var onbData = {
+  currentStep: 1,
+  totalSteps: 6,
+  fullname: '',
+  phone: '',
+  declarationType: '',
+  declarationScope: '',
+  hasTin: '',
+  tinType: '',
+  tinNumber: '',
+  workedInRwanda: '',
+  hasRssbHistory: '',
+  rssbNumber: '',
+  ishemaHistory: '',
+  ishemaPhone: '',
+};
+
+var onbStepTitles = [
+  '',
+  'Welcome to Visions Talents',
+  'Declaration scope',
+  'TIN information',
+  'RSSB information',
+  'Ishema account',
+  'You are all set',
+];
+
+var onbStepSubs = [
+  '',
+  'Tell us a bit about yourself so we can set up your account correctly.',
+  'Select what taxes you will be declaring for your household employees.',
+  'Your Tax Identification Number is needed for RRA declarations.',
+  'We need to know your RSSB history for pension contributions.',
+  'Tell us about your existing RRA Ishema portal access.',
+  'Your profile is saved. Add your employees to get started.',
+];
+
+function showOnboarding() {
+  document.getElementById('auth-screen').style.display       = 'none';
+  document.getElementById('app-shell').style.display         = 'none';
+  document.getElementById('onboarding-screen').style.display = 'block';
+  onbGoToStep(1);
+}
+
+function onbGoToStep(step) {
+  onbData.currentStep = step;
+  var total = onbData.totalSteps;
+
+  // Hide all steps
+  for (var i = 1; i <= total; i++) {
+    var el = document.getElementById('onb-step-' + i);
+    if (el) el.style.display = 'none';
+  }
+  // Show current
+  var current = document.getElementById('onb-step-' + step);
+  if (current) current.style.display = 'block';
+
+  // Update header
+  document.getElementById('onb-step-label').textContent   = 'Step ' + step + ' of ' + total;
+  document.getElementById('onb-title').textContent        = onbStepTitles[step] || '';
+  document.getElementById('onb-sub').textContent          = onbStepSubs[step]   || '';
+  document.getElementById('onb-step-counter').textContent = 'Step ' + step + ' of ' + total;
+  document.getElementById('onb-progress-bar').style.width = Math.round((step / total) * 100) + '%';
+  document.getElementById('onb-error').style.display      = 'none';
+
+  // Back button
+  var backBtn = document.getElementById('onb-back-btn');
+  backBtn.style.visibility = step > 1 ? 'visible' : 'hidden';
+
+  // Next button label
+  var nextBtn = document.getElementById('onb-next-btn');
+  nextBtn.textContent = step === total ? 'Go to dashboard →' : 'Continue →';
+}
+
+function selectChoice(group, value, el) {
+  // Deselect all in group
+  var choices = el.closest('.onb-choices');
+  if (choices) {
+    choices.querySelectorAll('.onb-choice').forEach(function(c) {
+      c.classList.remove('selected');
+    });
+  }
+  el.classList.add('selected');
+
+  // Map group id to onbData key
+  var keyMap = {
+    'onb-decl':   'declarationType',
+    'onb-scope':  'declarationScope',
+    'onb-tin':    'hasTin',
+    'onb-worked': 'workedInRwanda',
+    'onb-rssb':   'hasRssbHistory',
+    'onb-ishema': 'ishemaHistory',
+  };
+  var key = keyMap[group] || group.replace('onb-', '');
+  onbData[key] = value;
+}
+
+function onbBack() {
+  if (onbData.currentStep > 1) {
+    onbGoToStep(onbData.currentStep - 1);
+  }
+}
+
+function onbNext() {
+  var step = onbData.currentStep;
+  var errEl = document.getElementById('onb-error');
+  errEl.style.display = 'none';
+
+  // Validate current step
+  if (step === 1) {
+    var name  = document.getElementById('onb-fullname').value.trim();
+    var phone = document.getElementById('onb-phone').value.trim();
+    if (!name)  { errEl.textContent='Please enter your full name.';    errEl.style.display='block'; return; }
+    if (!phone) { errEl.textContent='Please enter your phone number.'; errEl.style.display='block'; return; }
+    if (!onbData.declarationType) { errEl.textContent='Please select what you would like to declare.'; errEl.style.display='block'; return; }
+    onbData.fullname = name;
+    onbData.phone    = phone;
+  }
+
+  if (step === 2) {
+    if (!onbData.declarationScope) { errEl.textContent='Please select the declaration scope.'; errEl.style.display='block'; return; }
+  }
+
+  if (step === 3) {
+    if (!onbData.hasTin) { errEl.textContent='Please indicate whether you have a TIN.'; errEl.style.display='block'; return; }
+  }
+
+  if (step === 4) {
+    if (!onbData.workedInRwanda) { errEl.textContent='Please answer whether you have worked in Rwanda.'; errEl.style.display='block'; return; }
+    if (!onbData.hasRssbHistory) { errEl.textContent='Please answer whether you have had an RSSB number.'; errEl.style.display='block'; return; }
+    if (onbData.hasRssbHistory === 'yes') {
+      var rssbNum = document.getElementById('onb-rssb-number').value.trim();
+      if (!rssbNum) { errEl.textContent='Please enter your RSSB number.'; errEl.style.display='block'; return; }
+      onbData.rssbNumber = rssbNum;
+    }
+  }
+
+  if (step === 5) {
+    if (!onbData.ishemaHistory) { errEl.textContent='Please select your Ishema account status.'; errEl.style.display='block'; return; }
+    if ((onbData.ishemaHistory === 'used_before' || onbData.ishemaHistory === 'has_unused')) {
+      onbData.ishemaPhone = document.getElementById('onb-ishema-phone').value.trim();
+    }
+  }
+
+  // Last step — save and go to dashboard
+  if (step === onbData.totalSteps) {
+    onbComplete();
+    return;
+  }
+
+  onbGoToStep(step + 1);
+}
+
+function onbComplete() {
+  var btn = document.getElementById('onb-next-btn');
+  btn.textContent = 'Saving...';
+  btn.disabled    = true;
+
+  // Save profile data to state for display
+  state.employerProfile = {
+    fullname:         onbData.fullname,
+    phone:            onbData.phone,
+    declarationType:  onbData.declarationType,
+    declarationScope: onbData.declarationScope,
+    hasTin:           onbData.hasTin,
+    tinType:          onbData.tinType,
+    tinNumber:        onbData.tinNumber,
+    rssbNumber:       onbData.rssbNumber,
+    ishemaHistory:    onbData.ishemaHistory,
+    ishemaPhone:      onbData.ishemaPhone,
+  };
+
+  // Mark onboarding complete in localStorage
+  localStorage.setItem('visions_onboarded_' + authState.email, 'true');
+  localStorage.setItem('visions_profile_' + authState.email, JSON.stringify(state.employerProfile));
+
+  // Update display name
+  authState.employerName = onbData.fullname.split(' ')[0];
+  localStorage.setItem('visions_name', onbData.fullname.split(' ')[0]);
+
+  // In production: save to API here via fetch('/api/employer/profile', ...)
+
+  setTimeout(function() {
+    document.getElementById('onboarding-screen').style.display = 'none';
+    showAppShell();
+    showBanner('success', 'Profile saved', 'Welcome to Visions Talents. Add your first employee to get started.', 'employees');
+    showPage('employees');
+    btn.textContent = 'Go to dashboard →';
+    btn.disabled    = false;
+  }, 800);
+}
+
+function checkOnboardingStatus() {
+  if (authState.role === 'operator') return false;
+  var onboarded = localStorage.getItem('visions_onboarded_' + authState.email);
+  return !onboarded;
+}
+
+
+function updateDashboardStats() {
+  var active = state.employees.filter(function(e){ return e.status === 'active'; }).length;
+  var total  = state.employees.length;
+  var now    = new Date();
+  var month  = now.toLocaleString('en-GB', { month:'long' });
+  var year   = now.getFullYear();
+  var period = month + ' ' + year;
+  var daysLeft = 15 - now.getDate();
+
+  // Active count
+  var countEl = document.getElementById('dash-active-count');
+  if (countEl) countEl.textContent = active;
+
+  // Employee sub text
+  var empSubEl = document.getElementById('dash-employee-sub');
+  if (empSubEl) empSubEl.textContent = active === 0 ? 'Add your first employee to begin' : active + ' active this period';
+
+  // Welcome name
+  // Update topbar period
+  var now = new Date();
+  var topbarPeriod = document.getElementById('topbar-period');
+  if (topbarPeriod) topbarPeriod.textContent = now.toLocaleString('en-GB',{month:'long'}) + ' ' + now.getFullYear();
+  var welcomeEl = document.getElementById('dash-welcome');
+  if (welcomeEl) {
+    var firstName = (authState.employerName || '').split(' ')[0] || 'there';
+    welcomeEl.textContent = 'Welcome back, ' + firstName;
+  }
+
+  // Period label and status
+  var periodLabelEl = document.getElementById('dash-period-label');
+  if (periodLabelEl) periodLabelEl.textContent = period + ' status';
+
+  var periodStatusEl = document.getElementById('dash-period-status');
+  if (periodStatusEl) {
+    periodStatusEl.textContent = total === 0 ? 'No employees' :
+      (state.lastPayrollResults && state.lastPayrollResults.length > 0) ? 'Calculated' : 'Not started';
+  }
+
+  var periodSubEl = document.getElementById('dash-period-sub');
+  if (periodSubEl) {
+    periodSubEl.textContent = total === 0 ? 'Add employees to begin' :
+      (state.lastPayrollResults && state.lastPayrollResults.length > 0) ? 'Ready for declaration' : 'Run payroll to begin';
+  }
+
+  // RRA deadline
+  var deadlineValEl = document.getElementById('dash-deadline-val');
+  if (deadlineValEl) deadlineValEl.textContent = '15 ' + month.slice(0,3) + ' ' + year;
+
+  var deadlineSubEl = document.getElementById('dash-deadline-sub');
+  if (deadlineSubEl) {
+    if (daysLeft > 0) deadlineSubEl.textContent = daysLeft + ' days remaining';
+    else if (daysLeft === 0) deadlineSubEl.textContent = 'Due today — declare now';
+    else deadlineSubEl.textContent = 'Deadline passed';
+  }
+
+  // Run payroll button
+  var runBtn = document.getElementById('dash-run-payroll-btn');
+  if (runBtn) runBtn.textContent = 'Run ' + month + ' payroll →';
+}
+
+
+// ════════════════════════════════════════════════
+// PROFILE — dynamic update, ID upload, TIN, audit log
+// ════════════════════════════════════════════════
+
+// Audit log stored in memory (in production: fetched from API)
+var auditLog = [];
+
+function addAuditEntry(action) {
+  var now = new Date();
+  var entry = {
+    action: action,
+    time:   now.toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) +
+            ' ' + now.toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'}),
+    user:   authState.employerName || authState.email,
+  };
+  auditLog.unshift(entry);
+  renderAuditLog();
+}
+
+function renderAuditLog() {
+  var el = document.getElementById('audit-log-list');
+  if (!el) return;
+  if (auditLog.length === 0) {
+    el.innerHTML = '<span style="font-style:italic">No activity recorded yet.</span>';
+    return;
+  }
+  el.innerHTML = auditLog.slice(0, 20).map(function(e) {
+    return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--ivory-2)">' +
+           '<span style="color:var(--forest)">' + e.action + '</span>' +
+           '<span style="color:var(--slate-lt);font-size:11px">' + e.time + '</span>' +
+           '</div>';
+  }).join('');
+}
+
+function handleIdUpload(input) {
+  if (!input.files || !input.files[0]) return;
+  var file = input.files[0];
+  var maxSize = 5 * 1024 * 1024; // 5MB
+  if (file.size > maxSize) {
+    alert('File too large. Maximum size is 5MB.');
+    input.value = '';
+    return;
+  }
+  var el = document.getElementById('pv-id-doc');
+  if (el) {
+    el.textContent = '✓ ' + file.name;
+    el.style.color = 'var(--success)';
+  }
+  addAuditEntry('ID document uploaded: ' + file.name);
+  showBanner('success', 'ID document uploaded', file.name + ' has been saved to your profile.', 'profile');
+}
+
+function saveTIN() {
+  var val = document.getElementById('tin-input').value.trim();
+  if (!val) { alert('Please enter a TIN number.'); return; }
+  var el = document.getElementById('pv-tin');
+  if (el) {
+    el.textContent = '••••' + val.slice(-3);
+    el.style.color = 'var(--forest)';
+  }
+  document.getElementById('tin-input').value = '';
+  addAuditEntry('TIN number updated');
+  showBanner('success', 'TIN saved', 'Your TIN number has been saved.', 'profile');
+}
+
+function openDeclarationEdit() {
+  // Re-use profile edit modal for declaration fields
+  alert('Declaration settings editing coming soon. Please contact Visions Talents to update these.');
+}
+
+function openRssbEdit() {
+  alert('RSSB and Ishema editing coming soon. Please contact Visions Talents to update these.');
+}
+
+function renderProfilePage() {
+  // Update all dynamic profile fields from state and authState
+  var name = authState.employerName || '';
+  var email = authState.email || '';
+
+  var nameEl = document.getElementById('profile-name-display');
+  if (nameEl) nameEl.textContent = name;
+
+  var emailEl = document.getElementById('profile-email-display');
+  if (emailEl) emailEl.textContent = email;
+
+  var pvName = document.getElementById('pv-fullname');
+  if (pvName) pvName.textContent = name || '—';
+
+  // Avatar initials
+  var avatarEl = document.getElementById('profile-avatar-lg');
+  if (avatarEl) {
+    var initials = name.split(' ').map(function(w){ return w[0]||''; }).slice(0,2).join('').toUpperCase() || '?';
+    avatarEl.textContent = initials;
+  }
+
+  // Onboarding data
+  var profile = state.employerProfile || {};
+  var pvPhone = document.getElementById('pv-phone');
+  if (pvPhone) pvPhone.textContent = profile.phone || 'Not provided';
+
+  var pvDeclType = document.getElementById('pv-decl-type');
+  if (pvDeclType) {
+    var declMap = { household_only:'Household employees only', personal_income:'Personal income', both:'Household employees + personal income' };
+    pvDeclType.textContent = declMap[profile.declarationType] || 'Not set';
+    pvDeclType.style.color = profile.declarationType ? 'var(--forest)' : '';
+  }
+
+  var pvScope = document.getElementById('pv-scope');
+  if (pvScope) {
+    var scopeMap = { paye_rssb:'PAYE + RSSB contributions', paye_only:'PAYE only' };
+    pvScope.textContent = scopeMap[profile.declarationScope] || 'Not set';
+    pvScope.style.color = profile.declarationScope ? 'var(--forest)' : '';
+  }
+
+  var pvRssb = document.getElementById('pv-rssb');
+  if (pvRssb) pvRssb.textContent = profile.rssbNumber ? '••••' + profile.rssbNumber.slice(-3) : 'Not provided';
+
+  var pvIshema = document.getElementById('pv-ishema');
+  if (pvIshema) {
+    var ishemaMap = { used_before:'Active — used before', has_unused:'Active — not yet used', none:'No account' };
+    pvIshema.textContent = ishemaMap[profile.ishemaHistory] || 'Not provided';
+  }
+
+  var pvIshemaPhone = document.getElementById('pv-ishema-phone');
+  if (pvIshemaPhone) pvIshemaPhone.textContent = profile.ishemaPhone || '—';
+
+  renderAuditLog();
+}
+
+function renderDeclarationPage() {
+  // Toggle operator/client view based on permission
+  var opOnly  = document.getElementById('decl-operator-only');
+  var client  = document.getElementById('decl-client-enabled');
+  if (opOnly && client) {
+    if (state.ishemaPermission === 'client_enabled') {
+      opOnly.style.display = 'none'; client.style.display = 'block';
+    } else {
+      opOnly.style.display = 'block'; client.style.display = 'none';
+    }
+  }
+  // Update declaration page with current period and payroll state
+  var now    = new Date();
+  var month  = now.toLocaleString('en-GB', {month:'long'});
+  var year   = now.getFullYear();
+  var period = month + ' ' + year;
+
+  var titleEl = document.getElementById('decl-page-title');
+  if (titleEl) titleEl.textContent = 'Declaration — ' + period;
+
+  var sumTitle = document.getElementById('decl-period-title');
+  if (sumTitle) sumTitle.textContent = period + ' — Declaration Summary';
+
+  var clientTitle = document.getElementById('decl-client-period-title');
+  if (clientTitle) clientTitle.textContent = period + ' — Declaration Summary';
+
+  // Build summary from payroll results or show empty state
+  var active = state.employees.filter(function(e){ return e.status==='active'; });
+  var summaryEl = document.getElementById('decl-summary-rows');
+  if (summaryEl) {
+    if (active.length === 0) {
+      summaryEl.innerHTML = '<div style="font-size:13px;color:var(--slate-lt);padding:12px 0;text-align:center">No employees added yet. Add employees and run payroll first.</div>';
+    } else if (!state.lastPayrollResults || state.lastPayrollResults.length === 0) {
+      summaryEl.innerHTML = '<div style="font-size:13px;color:var(--slate-lt);padding:12px 0;text-align:center">Run payroll for ' + period + ' to see the declaration summary.</div>';
+    } else {
+      var results = state.lastPayrollResults;
+      var totNetPaid   = results.reduce(function(s,r){ return s + (r.netPaid||0); }, 0);
+      var totPAYE      = results.reduce(function(s,r){ return s + (r.paye||0); }, 0);
+      var totPension   = results.reduce(function(s,r){ return s + (r.pensionEmp||0) + (r.pensionEmpr||0); }, 0);
+      var totMaternity = results.reduce(function(s,r){ return s + (r.maternityEmp||0) + (r.maternityEmpr||0); }, 0);
+      var totCBHI      = results.reduce(function(s,r){ return s + (r.cbhi||0); }, 0);
+      var grandTotal   = totPAYE + totPension + totMaternity + totCBHI;
+      var fmt = function(n){ return Math.round(n).toLocaleString('en-RW') + ' RWF'; };
+      var row = function(label, val) {
+        return '<div style="display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--ivory-3)"><span style="color:var(--slate)">' + label + '</span><span style="font-family:var(--mono);font-weight:500">' + val + '</span></div>';
+      };
+      summaryEl.innerHTML =
+        row('Employees declared', results.length) +
+        row('Total net paid', fmt(totNetPaid)) +
+        row('Total PAYE', fmt(totPAYE)) +
+        row('Total Pension', fmt(totPension)) +
+        row('Total Maternity', fmt(totMaternity)) +
+        row('Total CBHI', fmt(totCBHI)) +
+        '<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;background:var(--forest);margin-top:4px;padding:12px 16px;border-radius:8px"><span style="color:rgba(255,255,255,0.8)">Grand total to declare</span><span style="font-family:var(--mono);color:#89FB89;font-size:16px">' + fmt(grandTotal) + '</span></div>';
+    }
+  }
+}
+
+
+// ── API helper with CSRF ──────────────────────────────────────────
+function apiCall(method, url, body) {
+  return fetch('/api/csrf-token')
+    .then(function(r){ return r.json(); })
+    .then(function(csrf) {
+      var opts = {
+        method:  method,
+        headers: {
+          'Content-Type':  'application/json',
+          'X-CSRF-Token':  csrf.csrf_token,
+          'Authorization': 'Bearer ' + (authState.token || ''),
+        },
+      };
+      if (method !== 'GET' && body) opts.body = JSON.stringify(body);
+      return fetch(url, opts);
+    })
+    .then(function(r) {
+      if (!r.ok) return r.json().then(function(d){ throw new Error(d.detail || 'Request failed'); });
+      return r.json();
+    });
+}
+
+
+// ── Client declaration pipeline display ──────────────────────────
+
+function loadClientPipelineStatus() {
+  if (!authState.token || authState.role === 'operator') return;
+  fetch('/api/employer/declaration/status', {
+    headers: { 'Authorization': 'Bearer ' + authState.token }
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(d) {
+    renderClientPipeline(d);
+  })
+  .catch(function() {});
+}
+
+function renderClientPipeline(d) {
+  var el = document.getElementById('client-pipeline-status');
+  if (!el) return;
+
+  var now = new Date();
+
+  var stages = [
+    { key:'payroll_confirmed', label:'Monthly review confirmed',                         done:d.payroll_confirmed, at:d.payroll_confirmed_at },
+    { key:'file_generated',    label:'Ishema file prepared by Visions Talents',          done:d.file_generated,    at:d.file_generated_at },
+    { key:'filed',             label:'Declaration filed on Ishema — receipt available',  done:d.filed,             at:d.filed_at },
+    { key:'taxes_paid',        label:'Tax payment confirmed',                            done:d.taxes_paid,        at:d.taxes_paid_at },
+  ];
+
+  var doneCount = stages.filter(function(s){ return s.done; }).length;
+  var html = '<div style="display:flex;flex-direction:column;gap:0">';
+  stages.forEach(function(s, idx) {
+    var isDone    = s.done;
+    var isCurrent = !isDone && idx === doneCount;
+    var dotColor  = isDone ? 'var(--forest-3)' : (isCurrent ? 'var(--warn)' : 'var(--ivory-3)');
+    var dateStr   = s.at ? ' · ' + new Date(s.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : '';
+    var statusTxt = isDone ? '✓ Complete' + dateStr : (isCurrent ? 'In progress' : 'Pending');
+    var statusColor = isDone ? 'var(--success)' : (isCurrent ? 'var(--warn)' : 'var(--slate-lt)');
+
+    // Receipt download button on Stage 3
+    var extra = '';
+    if (s.key === 'filed' && isDone && d.receipt_available) {
+      var mth = now.getMonth()+1; var yr = now.getFullYear();
+      extra = ' <a href="/api/employer/declaration/receipt?year=' + yr + '&month=' + mth + '" target="_blank" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--forest);background:var(--ivory-2);padding:3px 10px;border-radius:4px;text-decoration:none;border:1px solid var(--ivory-3);margin-left:6px">⬇ Download receipt</a>';
+    }
+
+    html += '<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ivory-2)">' +
+      '<div style="width:11px;height:11px;border-radius:50%;background:' + dotColor + ';flex-shrink:0;border:' + (isCurrent?'2px solid var(--warn)':'none') + '"></div>' +
+      '<span style="font-size:13px;color:' + (isDone ? 'var(--forest)' : 'var(--slate-lt)') + ';flex:1">' + (idx+1) + '. ' + s.label + extra + '</span>' +
+      '<span style="font-size:11px;color:' + statusColor + ';white-space:nowrap">' + statusTxt + '</span>' +
+    '</div>';
+  });
+  html += '</div>';
+  el.innerHTML = html;
+
+  // Show taxes due section if filed but not paid
+  var taxesSection = document.getElementById('taxes-due-section');
+  if (taxesSection) {
+    taxesSection.style.display = (d.filed && !d.taxes_paid) ? 'block' : 'none';
+  }
+}
+
+function confirmTaxesPaid() {
+  if (!confirm('Confirm that you have paid your taxes to RRA for this period?')) return;
+  apiCall('POST', '/api/employer/declaration/confirm-taxes-paid', {})
+  .then(function() {
+    showBanner('success', 'Tax payment confirmed', 'Thank you. Your payment has been recorded. Your account is fully up to date.', 'declaration');
+    loadClientPipelineStatus();
+  })
+  .catch(function(err) {
+    alert(err.message || 'Could not confirm. Please try again.');
+  });
+}
+
+// ════════════════════════════════════════════════
+// USER MENU
+// ════════════════════════════════════════════════
+function toggleUserMenu() {
+  var menu = document.getElementById('user-menu');
+  var isOpen = menu.classList.contains('open');
+  // Close notif panel if open
+  closeNotifPanel();
+  // Toggle
+  menu.classList.toggle('open', !isOpen);
+}
+
+function closeUserMenu() {
+  var menu = document.getElementById('user-menu');
+  if (menu) menu.classList.remove('open');
+}
+
+function userMenuGo(page) {
+  closeUserMenu();
+  showPage(page);
+}
+
+// doSignOut moved to auth module above
+
+// Close user menu on outside click
+document.addEventListener('click', function(e) {
+  var wrap = document.getElementById('user-menu-wrap');
+  if (wrap && !wrap.contains(e.target)) closeUserMenu();
+});
+
+
+// ════════════════════════════════════════════════
+// ANALYTICS ENGINE
+// ════════════════════════════════════════════════
+
+// ── Colour palette for charts ─────────────────
+var CHART_COLORS = {
+  netSalary:  '#009933',
+  transport:  '#00A86B',
+  benefits:   '#83D89F',
+  paye:       '#166534',
+  pension:    '#004D1A',
+  maternity:  '#00732A',
+  cbhi:       '#89FB89',
+};
+
+// ── Generate realistic 12-month payroll history ──
+function buildAnalyticsData(year) {
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var now = new Date();
+  var currentMonth = (year === now.getFullYear()) ? now.getMonth() : 11;
+
+  // Build from actual employee state — no hardcoded demo data
+  var activeEmployees = state.employees.filter(function(e) { return e.status === 'active'; });
+
+  var monthlyData = [];
+  for (var m = 0; m <= currentMonth; m++) {
+    var monthTotal = { month: months[m], netSalary:0, transport:0, benefits:0, paye:0, pension:0, maternity:0, cbhi:0, totalTax:0, totalCost:0, employees:[] };
+
+    activeEmployees.forEach(function(emp) {
+      // Only include if employee was active this month
+      var startDate = new Date(emp.startDate);
+      var startMonth = startDate.getFullYear() < year ? 0 :
+                       (startDate.getFullYear() === year ? startDate.getMonth() : 999);
+      if (m < startMonth) return;
+
+      var net      = emp.salary || 0;
+      var transport= emp.transport || 0;
+      var otherBens= emp.benefits || 0;
+      var gross    = computeGross(net, transport, otherBens, 0, emp.hasRSSB);
+      var r2       = fullCalc(gross, transport, otherBens, 0, emp.hasRSSB);
+
+      var empCost = {
+        name:      emp.familyName + ' ' + emp.otherName,
+        id:        emp.id,
+        netSalary: r2.np,
+        transport: transport,
+        benefits:  otherBens,
+        paye:      r2.py,
+        pension:   r2.pe + r2.pr,
+        maternity: r2.me + r2.mr,
+        cbhi:      r2.cb,
+        gross:     gross,
+      };
+      empCost.totalTax  = empCost.paye + empCost.pension + empCost.maternity + empCost.cbhi;
+      empCost.totalCost = empCost.netSalary + empCost.transport + empCost.benefits + empCost.totalTax;
+
+      monthTotal.netSalary += empCost.netSalary;
+      monthTotal.transport += empCost.transport;
+      monthTotal.benefits  += empCost.benefits;
+      monthTotal.paye      += empCost.paye;
+      monthTotal.pension   += empCost.pension;
+      monthTotal.maternity += empCost.maternity;
+      monthTotal.cbhi      += empCost.cbhi;
+      monthTotal.totalTax  += empCost.totalTax;
+      monthTotal.totalCost += empCost.totalCost;
+      monthTotal.employees.push(empCost);
+    });
+    monthlyData.push(monthTotal);
+  }
+  return monthlyData;
+}
+
+// ── Format RWF ─────────────────────────────────
+function fmtRWF(n) {
+  if (n >= 1000000) return (n/1000000).toFixed(1) + 'M RWF';
+  if (n >= 1000)    return Math.round(n/1000) + 'K RWF';
+  return Math.round(n) + ' RWF';
+}
+function fmtFull(n) { return Math.round(n).toLocaleString('en-RW') + ' RWF'; }
+
+// ── KPI cards ──────────────────────────────────
+function renderKPIs(data) {
+  var ytdCost    = data.reduce(function(s,m){ return s + m.totalCost; }, 0);
+  var ytdTax     = data.reduce(function(s,m){ return s + m.totalTax; }, 0);
+  var ytdSalary  = data.reduce(function(s,m){ return s + m.netSalary; }, 0);
+  var ytdTrans   = data.reduce(function(s,m){ return s + m.transport + m.benefits; }, 0);
+  var lastMonth  = data[data.length - 1];
+  var prevMonth  = data.length > 1 ? data[data.length - 2] : null;
+  var change     = prevMonth ? Math.round((lastMonth.totalCost - prevMonth.totalCost) / prevMonth.totalCost * 100) : 0;
+
+  var kpis = [
+    { label:'Total cost YTD',      value: fmtRWF(ytdCost),    change: null,   accent: true },
+    { label:'Total taxes YTD',     value: fmtRWF(ytdTax),     change: null,   accent: false },
+    { label:'Net salaries YTD',    value: fmtRWF(ytdSalary),  change: null,   accent: false },
+    { label:'Benefits & transport',value: fmtRWF(ytdTrans),   change: null,   accent: false },
+  ];
+
+  var html = '';
+  kpis.forEach(function(k) {
+    html += '<div class="stat-card' + (k.accent?' accent':'') + '">' +
+      '<div class="stat-label">' + k.label + '</div>' +
+      '<div class="stat-value">' + k.value + '</div>' +
+      '</div>';
+  });
+  document.getElementById('analytics-kpis').innerHTML = html;
+}
+
+// ── Period filter pills ────────────────────────
+function renderPeriodFilters(data) {
+  var html = '<span style="font-size:12px;color:var(--slate-lt);padding:4px 0;align-self:center">View:</span>';
+  var options = [
+    { val:'all', label:'All months' },
+    { val:'q1',  label:'Q1' },
+    { val:'q2',  label:'Q2' },
+    { val:'q3',  label:'Q3' },
+    { val:'q4',  label:'Q4' },
+  ];
+  options.forEach(function(o) {
+    var active = o.val === (window.analyticsFilter || 'all') ? ' active' : '';
+    html += '<button class="filter-pill' + active + '" onclick="setAnalyticsFilter(\'' + o.val + '\')">' + o.label + '</button>';
+  });
+  document.getElementById('period-filters').innerHTML = html;
+}
+
+function setAnalyticsFilter(val) {
+  window.analyticsFilter = val;
+  renderAnalytics();
+}
+
+function filterMonths(data) {
+  var f = window.analyticsFilter || 'all';
+  if (f === 'all') return data;
+  var ranges = { q1:[0,2], q2:[3,5], q3:[6,8], q4:[9,11] };
+  var r = ranges[f] || [0,11];
+  return data.filter(function(m, i){ return i >= r[0] && i <= r[1]; });
+}
+
+// ── Canvas bar chart ────────────────────────────
+function drawStackedBar(canvasId, data, keys, colors, labels) {
+  var canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  var dpr = window.devicePixelRatio || 1;
+  var W = canvas.parentElement.clientWidth || 600;
+  var H = parseInt(canvas.getAttribute('height')) || 220;
+  canvas.width  = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width  = W + 'px';
+  canvas.style.height = H + 'px';
+  var ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  var PAD_L = 58, PAD_R = 16, PAD_T = 16, PAD_B = 36;
+  var chartW = W - PAD_L - PAD_R;
+  var chartH = H - PAD_T - PAD_B;
+
+  // Max value
+  var maxVal = 0;
+  data.forEach(function(m) {
+    var tot = keys.reduce(function(s,k){ return s + (m[k]||0); }, 0);
+    if (tot > maxVal) maxVal = tot;
+  });
+  maxVal = Math.ceil(maxVal / 100000) * 100000 || 1;
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+  ctx.lineWidth = 0.5;
+  ctx.fillStyle = '#6b7872';
+  ctx.font = '10px Sora, sans-serif';
+  ctx.textAlign = 'right';
+  for (var g = 0; g <= 4; g++) {
+    var yy = PAD_T + chartH - (g / 4) * chartH;
+    ctx.beginPath(); ctx.moveTo(PAD_L, yy); ctx.lineTo(PAD_L + chartW, yy); ctx.stroke();
+    ctx.fillText(fmtRWF(maxVal * g / 4), PAD_L - 6, yy + 3);
+  }
+
+  // Bars
+  var barW = Math.min(36, (chartW / data.length) - 6);
+  var gap  = (chartW - barW * data.length) / (data.length + 1);
+
+  data.forEach(function(m, i) {
+    var x   = PAD_L + gap + i * (barW + gap);
+    var yBase = PAD_T + chartH;
+    var stackY = yBase;
+
+    keys.forEach(function(k, ki) {
+      var val = m[k] || 0;
+      var barH = (val / maxVal) * chartH;
+      stackY -= barH;
+      ctx.fillStyle = colors[ki];
+      ctx.beginPath();
+      if (ki === keys.length - 1) {
+        // rounded top
+        var r2 = Math.min(3, barH / 2);
+        ctx.moveTo(x + r2, stackY);
+        ctx.lineTo(x + barW - r2, stackY);
+        ctx.quadraticCurveTo(x + barW, stackY, x + barW, stackY + r2);
+        ctx.lineTo(x + barW, stackY + barH);
+        ctx.lineTo(x, stackY + barH);
+        ctx.lineTo(x, stackY + r2);
+        ctx.quadraticCurveTo(x, stackY, x + r2, stackY);
+      } else {
+        ctx.rect(x, stackY, barW, barH);
+      }
+      ctx.fill();
+    });
+
+    // X label
+    ctx.fillStyle = '#6b7872';
+    ctx.textAlign = 'center';
+    ctx.font = '10px Sora, sans-serif';
+    ctx.fillText(m.month, x + barW / 2, PAD_T + chartH + 16);
+  });
+
+  // Legend
+  var legendEl = document.getElementById(canvasId + '-legend');
+  if (legendEl) {
+    legendEl.innerHTML = keys.map(function(k, i) {
+      return '<div class="legend-item"><div class="legend-dot" style="background:' + colors[i] + '"></div>' + labels[i] + '</div>';
+    }).join('');
+  }
+}
+
+// ── Donut chart ─────────────────────────────────
+function drawDonut(canvasId, values, colors, labels) {
+  var canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  var dpr = window.devicePixelRatio || 1;
+  var W = canvas.parentElement.clientWidth || 280;
+  var H = parseInt(canvas.getAttribute('height')) || 200;
+  canvas.width  = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width  = W + 'px';
+  canvas.style.height = H + 'px';
+  var ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  var cx = W / 2, cy = H / 2, outerR = Math.min(cx, cy) - 10, innerR = outerR * 0.58;
+  var total = values.reduce(function(s,v){ return s+v; }, 0) || 1;
+  var angle = -Math.PI / 2;
+
+  values.forEach(function(v, i) {
+    var slice = (v / total) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, outerR, angle, angle + slice);
+    ctx.closePath();
+    ctx.fillStyle = colors[i];
+    ctx.fill();
+    angle += slice;
+  });
+
+  // Inner circle (donut hole)
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--white') || '#fff';
+  ctx.fill();
+
+  // Centre text
+  ctx.fillStyle = '#006020';
+  ctx.font = 'bold 13px Sora, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(fmtRWF(total), cx, cy - 2);
+  ctx.font = '10px Sora, sans-serif';
+  ctx.fillStyle = '#6b7872';
+  ctx.fillText('total taxes', cx, cy + 13);
+
+  // Legend
+  var legendEl = document.getElementById(canvasId + '-legend');
+  if (legendEl) {
+    legendEl.innerHTML = labels.map(function(l, i) {
+      var pct = Math.round(values[i] / total * 100);
+      return '<div class="legend-item"><div class="legend-dot" style="background:' + colors[i] + '"></div>' + l + ' ' + pct + '%</div>';
+    }).join('');
+  }
+}
+
+// ── Line trend chart ─────────────────────────────
+function drawLineTrend(canvasId, data) {
+  var canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  var dpr = window.devicePixelRatio || 1;
+  var W = canvas.parentElement.clientWidth || 280;
+  var H = parseInt(canvas.getAttribute('height')) || 200;
+  canvas.width  = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width  = W + 'px';
+  canvas.style.height = H + 'px';
+  var ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  var PAD_L = 52, PAD_R = 12, PAD_T = 12, PAD_B = 28;
+  var chartW = W - PAD_L - PAD_R;
+  var chartH = H - PAD_T - PAD_B;
+
+  var maxVal = Math.max.apply(null, data.map(function(m){ return m.totalCost; }));
+  maxVal = Math.ceil(maxVal / 100000) * 100000 || 1;
+
+  // Grid
+  ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+  ctx.lineWidth = 0.5;
+  ctx.fillStyle = '#6b7872';
+  ctx.font = '10px Sora, sans-serif';
+  ctx.textAlign = 'right';
+  for (var g = 0; g <= 3; g++) {
+    var yy = PAD_T + chartH - (g / 3) * chartH;
+    ctx.beginPath(); ctx.moveTo(PAD_L, yy); ctx.lineTo(PAD_L + chartW, yy); ctx.stroke();
+    ctx.fillText(fmtRWF(maxVal * g / 3), PAD_L - 5, yy + 3);
+  }
+
+  // Area fill
+  var pts = data.map(function(m, i) {
+    return {
+      x: PAD_L + (i / Math.max(data.length - 1, 1)) * chartW,
+      y: PAD_T + chartH - (m.totalCost / maxVal) * chartH
+    };
+  });
+
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, PAD_T + chartH);
+  pts.forEach(function(p){ ctx.lineTo(p.x, p.y); });
+  ctx.lineTo(pts[pts.length-1].x, PAD_T + chartH);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(0,153,51,0.08)';
+  ctx.fill();
+
+  // Line
+  ctx.beginPath();
+  ctx.strokeStyle = '#009933';
+  ctx.lineWidth = 2;
+  ctx.lineJoin = 'round';
+  pts.forEach(function(p, i){ i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y); });
+  ctx.stroke();
+
+  // Dots
+  pts.forEach(function(p, i) {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#009933';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    // X label
+    ctx.fillStyle = '#6b7872';
+    ctx.textAlign = 'center';
+    ctx.font = '10px Sora, sans-serif';
+    ctx.fillText(data[i].month, p.x, PAD_T + chartH + 16);
+  });
+}
+
+// ── Employee breakdown bars ──────────────────────
+function renderEmpBreakdown(data) {
+  // Aggregate per employee across filtered months
+  var empTotals = {};
+  data.forEach(function(m) {
+    m.employees.forEach(function(e) {
+      if (!empTotals[e.name]) empTotals[e.name] = { cost: 0, salary: 0, tax: 0, id: e.id };
+      empTotals[e.name].cost   += e.totalCost;
+      empTotals[e.name].salary += e.netSalary;
+      empTotals[e.name].tax    += e.totalTax;
+    });
+  });
+
+  var sorted = Object.keys(empTotals).sort(function(a,b){ return empTotals[b].cost - empTotals[a].cost; });
+  var maxCost = empTotals[sorted[0]] ? empTotals[sorted[0]].cost : 1;
+
+  var html = '';
+  sorted.forEach(function(name) {
+    var d = empTotals[name];
+    var pct = Math.round(d.cost / maxCost * 100);
+    var cc = 'c' + (d.id % 6);
+    html += '<div class="emp-row">' +
+      '<div class="emp-avatar active ' + cc + '" style="width:28px;height:28px;font-size:11px;border-radius:8px;flex-shrink:0">' + name.split(' ')[0][0] + name.split(' ').slice(-1)[0][0] + '</div>' +
+      '<div class="emp-row-name">' + name + '</div>' +
+      '<div class="emp-row-bar-wrap"><div class="emp-row-bar" style="width:' + pct + '%;background:' + CHART_COLORS.netSalary + '"></div></div>' +
+      '<div class="emp-row-amount">' + fmtFull(d.cost) + '</div>' +
+      '</div>';
+  });
+  document.getElementById('emp-breakdown-list').innerHTML = html;
+}
+
+// ── Detail table ─────────────────────────────────
+function renderTable(data) {
+  var headHtml = '<tr style="background:var(--forest);color:white">' +
+    '<th style="padding:9px 12px;text-align:left;font-size:11px;font-weight:500;white-space:nowrap">Month</th>' +
+    '<th style="padding:9px 12px;text-align:right;font-size:11px;font-weight:500;white-space:nowrap">Net salaries</th>' +
+    '<th style="padding:9px 12px;text-align:right;font-size:11px;font-weight:500;white-space:nowrap">Transport</th>' +
+    '<th style="padding:9px 12px;text-align:right;font-size:11px;font-weight:500;white-space:nowrap">Benefits</th>' +
+    '<th style="padding:9px 12px;text-align:right;font-size:11px;font-weight:500;white-space:nowrap">PAYE</th>' +
+    '<th style="padding:9px 12px;text-align:right;font-size:11px;font-weight:500;white-space:nowrap">Pension</th>' +
+    '<th style="padding:9px 12px;text-align:right;font-size:11px;font-weight:500;white-space:nowrap">Maternity</th>' +
+    '<th style="padding:9px 12px;text-align:right;font-size:11px;font-weight:500;white-space:nowrap">CBHI</th>' +
+    '<th style="padding:9px 12px;text-align:right;font-size:11px;font-weight:500;white-space:nowrap;color:#89FB89">Total cost</th>' +
+    '</tr>';
+
+  var bodyHtml = '';
+  var totals = { netSalary:0, transport:0, benefits:0, paye:0, pension:0, maternity:0, cbhi:0, totalCost:0 };
+  data.forEach(function(m, i) {
+    var bg = i % 2 === 0 ? '' : 'background:var(--ivory-2)';
+    bodyHtml += '<tr style="' + bg + '">' +
+      '<td style="padding:8px 12px;font-size:12px;font-weight:500;color:var(--forest)">' + m.month + '</td>' +
+      td(m.netSalary) + td(m.transport) + td(m.benefits) +
+      td(m.paye) + td(m.pension) + td(m.maternity) + td(m.cbhi) +
+      '<td style="padding:8px 12px;text-align:right;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--forest)">' + fmtFull(m.totalCost) + '</td>' +
+      '</tr>';
+    totals.netSalary += m.netSalary;
+    totals.transport += m.transport;
+    totals.benefits  += m.benefits;
+    totals.paye      += m.paye;
+    totals.pension   += m.pension;
+    totals.maternity += m.maternity;
+    totals.cbhi      += m.cbhi;
+    totals.totalCost += m.totalCost;
+  });
+
+  // Totals row
+  bodyHtml += '<tr style="background:var(--forest-2)">' +
+    '<td style="padding:10px 12px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8)">Total</td>' +
+    tdDark(totals.netSalary) + tdDark(totals.transport) + tdDark(totals.benefits) +
+    tdDark(totals.paye) + tdDark(totals.pension) + tdDark(totals.maternity) + tdDark(totals.cbhi) +
+    '<td style="padding:10px 12px;text-align:right;font-family:var(--mono);font-size:13px;font-weight:700;color:#89FB89">' + fmtFull(totals.totalCost) + '</td>' +
+    '</tr>';
+
+  document.getElementById('analytics-table-head').innerHTML = headHtml;
+  document.getElementById('analytics-table-body').innerHTML = bodyHtml;
+}
+
+function td(v) {
+  return '<td style="padding:8px 12px;text-align:right;font-family:var(--mono);font-size:12px;color:var(--slate)">' + (v > 0 ? Math.round(v).toLocaleString('en-RW') : '—') + '</td>';
+}
+function tdDark(v) {
+  return '<td style="padding:10px 12px;text-align:right;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,0.7)">' + (v > 0 ? Math.round(v).toLocaleString('en-RW') : '—') + '</td>';
+}
+
+// ── Main render function ─────────────────────────
+function renderAnalytics() {
+  var year = parseInt(document.getElementById('analytics-year') ? document.getElementById('analytics-year').value : 2026);
+  var allData = buildAnalyticsData(year);
+  var data    = filterMonths(allData);
+
+  renderKPIs(data);
+  renderPeriodFilters(allData);
+
+  // Stacked bar — all cost components
+  drawStackedBar('chart-monthly', data,
+    ['netSalary', 'transport', 'benefits', 'paye', 'pension', 'maternity', 'cbhi'],
+    [CHART_COLORS.netSalary, CHART_COLORS.transport, CHART_COLORS.benefits, CHART_COLORS.paye, CHART_COLORS.pension, CHART_COLORS.maternity, CHART_COLORS.cbhi],
+    ['Net salaries', 'Transport', 'Other benefits', 'PAYE', 'Pension', 'Maternity', 'CBHI']
+  );
+
+  // Donut — tax composition YTD
+  var ytdPAYE     = data.reduce(function(s,m){ return s+m.paye; }, 0);
+  var ytdPension  = data.reduce(function(s,m){ return s+m.pension; }, 0);
+  var ytdMaternity= data.reduce(function(s,m){ return s+m.maternity; }, 0);
+  var ytdCBHI     = data.reduce(function(s,m){ return s+m.cbhi; }, 0);
+  drawDonut('chart-donut',
+    [ytdPAYE, ytdPension, ytdMaternity, ytdCBHI],
+    [CHART_COLORS.paye, CHART_COLORS.pension, CHART_COLORS.maternity, CHART_COLORS.cbhi],
+    ['PAYE', 'Pension', 'Maternity', 'CBHI']
+  );
+
+  drawLineTrend('chart-trend', data);
+  renderEmpBreakdown(data);
+  renderTable(data);
+}
+
+// ── Export to CSV ────────────────────────────────
+function exportAnalytics() {
+  var year = parseInt(document.getElementById('analytics-year').value);
+  var data = filterMonths(buildAnalyticsData(year));
+  var rows = ['Month,Net Salaries,Transport,Benefits,PAYE,Pension,Maternity,CBHI,Total Cost'];
+  data.forEach(function(m) {
+    rows.push([m.month, m.netSalary, m.transport, m.benefits, m.paye, m.pension, m.maternity, m.cbhi, m.totalCost].join(','));
+  });
+  var blob = new Blob([rows.join('\n')], { type: 'text/csv' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'visions_talents_payroll_' + year + '.csv';
+  a.click();
+}
+
+// ════════════════════════════════════════════════
+// INIT — show login or app depending on auth state
+// ════════════════════════════════════════════════
+initApp();
+
+document.getElementById('term-date').addEventListener('change', updateTermPreview);
+</script>
+</body>
+</html>
